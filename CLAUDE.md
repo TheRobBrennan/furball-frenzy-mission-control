@@ -2,6 +2,16 @@
 
 Guidance for Claude Code when working in this repo.
 
+## Install and run in Docker, always
+
+These apps are Dockerized for a reason. Use **this project's own Docker setup** for every dependency install, test run,
+build, upgrade, and local run. Never run them on the host, and do not make one-off containers on the side. Start, rebuild, and stop with `make up-d`, `make build`, and `make down`, and run
+installs and checks inside the stack's services with `docker compose exec`. The native `pnpm` commands under Commands,
+and the host parts of `make test`, still need moving into the stack; ask before using them. Package managers stay pnpm
+and uv, inside the containers.
+This overrides any command in this file or the docs that would run on the host. If the project's containers cannot do
+something yet, add it to the project's Docker setup rather than working around it.
+
 ## Critical, every change: tests, mobile, analytics
 
 Work is not done, and a pull request is not ready, until all three are true. None is optional or a follow-up.
