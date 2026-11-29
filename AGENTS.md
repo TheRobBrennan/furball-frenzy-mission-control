@@ -176,3 +176,18 @@ once final. Never deploy to it from `main`, and never unfreeze it without Rob. S
 GitHub events post to Discord through a repository webhook, as in the CIP and hockey
 analytics repos. The webhook URL is a secret and lives only in the GitHub repo settings.
 Never commit it or print it.
+
+## Claude sets up PostHog
+
+**Claude does all PostHog setup in this project, end to end. Never hand those steps to Rob.** (Rob, 2026-11-29)
+
+1. Create the project in the Sploosh.AI organization on US Cloud, turn on **Discard client IP data**, and confirm
+   every product has a $0 billing limit.
+2. Wire the project token through this repo's script or variable, deploy, and verify live events arriving.
+3. Build the "how people use it" dashboard, and add charts as new events ship.
+
+The pattern, shared with the Sploosh.AI website, Furball Frenzy, Hockey Analytics, and the Coordination
+Intelligence Platform: capture on the live host only, no cookies, person profiles, session recording, or
+autocapture, an opt-out with `?analytics=off`, Do Not Track respected, allowlisted values only and never anything
+a person typed, a privacy page kept current, and events, tests, and docs in the same PR as the feature. This
+repo's analytics doc records what it actually does today.
