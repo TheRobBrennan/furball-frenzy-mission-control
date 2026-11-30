@@ -1,6 +1,6 @@
-# Production image for the FastAPI backend. Python 3.14 plus uv, deps resolved
+# Production image for the FastAPI backend. Python 3.15 plus uv, deps resolved
 # from pyproject. Matches the CIP platform's API image.
-FROM python:3.14-slim
+FROM python:3.15-slim
 
 ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
     UV_COMPILE_BYTECODE=1 \
