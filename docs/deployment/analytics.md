@@ -113,8 +113,7 @@ After deploy, run a manual mission and a judges demo, then repeat with analytics
 the event order and fields in the Furball project, and save the manual launch funnel after
 confirming that judges traffic stays out of it.
 
-## News notices
+## New version notice
 
-`update_notice_shown`, `_refreshed`, `_dismissed`, `_opened` and `welcome_back_shown`, `_opened`, `_dismissed`
-carry only the page path. They answer whether people take the new version and read What's new. Which news item
-a browser last saw is kept in `furball-news-seen` and never sent. `lib/releases.json` is the list of news.
+`update_notice_shown`, `_refreshed`, `_dismissed` and `_opened` carry only the page path. They answer whether
+people take the new version and read What's new. `lib/releases.json` is the list of news.

@@ -1,20 +1,17 @@
 import { expect, test } from "@playwright/test";
 
-test("a returning visitor hears what is new and can open the page", async ({ page }) => {
-  await page.addInitScript(() => {
-    sessionStorage.setItem("ff-promo-seen", "1");
-    if (!sessionStorage.getItem("news-set")) {
-      localStorage.setItem("furball-news-seen", "2026-11-01-old");
-      localStorage.setItem("furball-last-visit", String(Date.now() - 2 * 86400000));
-      sessionStorage.setItem("news-set", "1");
-    }
-  });
+test("an open tab is offered a new version, with a way to What's new", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("ff-promo-seen", "1"));
+  await page.route("**/api/version", (route) =>
+    route.fulfill({ json: { version: "999.0.0", releases: [{ id: "next", date: "2099-01-01", title: "Something newer" }] } }),
+  );
   await page.goto("/missions");
-  const card = page.getByRole("complementary", { name: "Welcome back" });
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  const card = page.getByRole("status").filter({ hasText: "A new version is available" });
   await expect(card).toBeInViewport();
-  await card.getByRole("link", { name: "See what's new" }).click();
+  await card.getByRole("link", { name: "What's new" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "What's new" })).toBeVisible();
-  await expect(card).toHaveCount(0);
 });
 
 test("the version address answers with the version and the news", async ({ request }) => {

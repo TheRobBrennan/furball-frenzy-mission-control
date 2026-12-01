@@ -115,12 +115,9 @@ export type NewsEvent =
   | "update_notice_shown"
   | "update_notice_refreshed"
   | "update_notice_dismissed"
-  | "update_notice_opened"
-  | "welcome_back_shown"
-  | "welcome_back_opened"
-  | "welcome_back_dismissed";
+  | "update_notice_opened";
 
-/** Whether the news cards are seen and used. No properties beyond the page. */
+/** Whether the new version card is seen and used. No properties beyond the page. */
 export function captureNews(event: NewsEvent) {
   const path = window.location.pathname;
   capture(event, { $pathname: routes.has(path) ? path : "/" });
