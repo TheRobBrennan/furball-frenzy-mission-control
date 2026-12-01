@@ -5,7 +5,7 @@ const productionHost = "furball-frenzy.sploosh.ai";
 const endpoint = "https://us.i.posthog.com/i/v0/e/";
 const preferenceKey = "furball-analytics-off";
 const preferenceEvent = "furball-analytics-preference";
-const routes = new Set(["/", "/missions/lunar-south-pole", "/missions", "/missions/parade/thanksgiving-2026", "/demo", "/thanks", "/privacy", "/terms"]);
+const routes = new Set(["/", "/missions/lunar-south-pole", "/missions", "/missions/parade/thanksgiving-2026", "/demo", "/thanks", "/privacy", "/terms", "/whats-new"]);
 let optedOutInMemory: boolean | undefined;
 let visitId: string | undefined;
 
@@ -111,7 +111,19 @@ export function paradeFunnel() {
   };
 }
 
-function capture(event: "$pageview" | MissionStage["event"] | ParadeStage["event"], properties: Record<string, string | number | boolean>) {
+export type NewsEvent =
+  | "update_notice_shown"
+  | "update_notice_refreshed"
+  | "update_notice_dismissed"
+  | "update_notice_opened";
+
+/** Whether the new version card is seen and used. No properties beyond the page. */
+export function captureNews(event: NewsEvent) {
+  const path = window.location.pathname;
+  capture(event, { $pathname: routes.has(path) ? path : "/" });
+}
+
+function capture(event: "$pageview" | NewsEvent | MissionStage["event"] | ParadeStage["event"], properties: Record<string, string | number | boolean>) {
   const token = process.env.NEXT_PUBLIC_FURBALL_POSTHOG_TOKEN;
   if (!token || window.location.hostname !== productionHost || optedOut() ||
       navigator.doNotTrack === "1") return;

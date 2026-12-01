@@ -5,6 +5,7 @@ import { Geist, Geist_Mono, Overpass } from "next/font/google";
 import BackToTop from "@/components/BackToTop";
 import LegalLinks from "@/components/LegalLinks";
 import PromoSplash from "@/components/PromoSplash";
+import SiteNews from "@/components/SiteNews";
 import ScrollProgress from "@/components/ScrollProgress";
 import "./globals.css";
 
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <LegalLinks />
         <PromoSplash />
         <BackToTop />
+        <SiteNews />
       </body>
     </html>
   );

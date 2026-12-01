@@ -112,3 +112,8 @@ these fields and the existing site metadata. No free text is sent.
 After deploy, run a manual mission and a judges demo, then repeat with analytics off. Check
 the event order and fields in the Furball project, and save the manual launch funnel after
 confirming that judges traffic stays out of it.
+
+## New version notice
+
+`update_notice_shown`, `_refreshed`, `_dismissed` and `_opened` carry only the page path. They answer whether
+people take the new version and read What's new. `lib/releases.json` is the list of news.
