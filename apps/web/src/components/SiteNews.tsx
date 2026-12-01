@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { captureNews } from "@/lib/analytics";
-import { markNewsSeen, newReleases, readSeenNews, releases, unseenReleases, type Release } from "@/lib/releases";
+import { markNewsSeen, newReleases, readSeenNews, releases, startsNewVisit, unseenReleases, type Release } from "@/lib/releases";
 import { getVersionInfo } from "@/lib/version";
 
 const CHECK_EVERY_MS = 10 * 60 * 1000;
@@ -25,9 +25,9 @@ function Card({ children, ...props }: React.ComponentProps<"div">) {
 function Changes({ changes }: { changes: Release[] }) {
   if (!changes.length) return null;
   return (
-    <ul className="mt-2 text-sm text-white/85">
+    <ul className="mt-1 text-sm">
       {changes.slice(0, SHOWN).map((change) => (
-        <li key={change.id}>{change.title}</li>
+        <li key={change.id}>&bull; {change.title}</li>
       ))}
       {changes.length > SHOWN && <li>and {changes.length - SHOWN} more</li>}
     </ul>
@@ -47,13 +47,12 @@ export default function SiteNews({ reload = () => window.location.reload() }: { 
 
   useEffect(() => {
     const seen = readSeenNews();
-    // A first visit has nothing to catch up on.
-    const unseen = seen ? unseenReleases(seen) : [];
-    if (!unseen.length) {
-      markNewsSeen();
-      return;
-    }
-    // Browser storage can only be read after the first render.
+    const returning = startsNewVisit();
+    // A first visit has nothing to catch up on
+    if (!seen) return markNewsSeen();
+    const unseen = unseenReleases(seen);
+    if (!returning || !unseen.length) return;
+    // Browser storage can only be read after the first render
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMissed(unseen);
     captureNews("welcome_back_shown");
@@ -94,7 +93,7 @@ export default function SiteNews({ reload = () => window.location.reload() }: { 
   if (update) {
     return (
       <Card role="status">
-        <p className="font-bold">A new version is ready</p>
+        <p className="font-bold">A new version is available</p>
         <p className="font-mono text-xs text-white/65">
           You have v{current}, the latest is v{latest}
         </p>
@@ -142,17 +141,19 @@ export default function SiteNews({ reload = () => window.location.reload() }: { 
   };
 
   return (
-    <Card role="complementary" aria-label="Welcome back">
-      <p className="font-bold">Welcome back. New since your last visit:</p>
-      <Changes changes={missed} />
-      <div className="mt-3 flex items-center justify-center gap-2">
-        <Link href="/whats-new" className={primary} onClick={() => close("welcome_back_opened")}>
-          What&apos;s new
+    <aside aria-label="Welcome back" className="flex flex-wrap items-center justify-between gap-2 bg-[#236CDB] px-4 py-2 text-white">
+      <div className="w-full sm:w-auto sm:flex-1">
+        <p className="text-sm font-semibold">Welcome back! New since your last visit:</p>
+        <Changes changes={missed} />
+      </div>
+      <div className="flex gap-2">
+        <Link href="/whats-new" onClick={() => close("welcome_back_opened")} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md bg-white px-3 text-sm font-bold text-slate-900">
+          See what&apos;s new
         </Link>
-        <button type="button" className={secondary} onClick={() => close("welcome_back_dismissed")}>
-          Close
+        <button type="button" onClick={() => close("welcome_back_dismissed")} className="min-h-11 rounded-md px-3 text-sm underline">
+          Later
         </button>
       </div>
-    </Card>
+    </aside>
   );
 }

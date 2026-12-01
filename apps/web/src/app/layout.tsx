@@ -43,11 +43,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <Suspense><AnalyticsPageviews /></Suspense>
         <ScrollProgress />
+        <SiteNews />
         {children}
         <LegalLinks />
         <PromoSplash />
         <BackToTop />
-        <SiteNews />
       </body>
     </html>
   );

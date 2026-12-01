@@ -22,9 +22,10 @@ describe("site news", () => {
 
   it("tells a returning visitor what is new, once", () => {
     window.localStorage.setItem("furball-news-seen", releases[1].id);
+    window.localStorage.setItem("furball-last-visit", String(Date.now() - 2 * 86400000));
     render(<SiteNews />);
     expect(screen.getByRole("complementary", { name: "Welcome back" })).toHaveTextContent(releases[0].title);
-    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    fireEvent.click(screen.getByRole("button", { name: "Later" }));
     expect(screen.queryByRole("complementary")).toBeNull();
     expect(window.localStorage.getItem("furball-news-seen")).toBe(releases[0].id);
   });

@@ -36,3 +36,17 @@ export function markNewsSeen(id: string | undefined = releases[0]?.id) {
     // Storage can be blocked, there is then nothing to greet with.
   }
 }
+
+const LAST_VISIT_KEY = "furball-last-visit";
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Whether this browser was last here a day or more ago, as in Hockey Analytics. Records this visit. */
+export function startsNewVisit(now: number = Date.now()): boolean {
+  try {
+    const before = Number(window.localStorage.getItem(LAST_VISIT_KEY));
+    window.localStorage.setItem(LAST_VISIT_KEY, String(now));
+    return before > 0 && now - before >= DAY_MS;
+  } catch {
+    return false;
+  }
+}

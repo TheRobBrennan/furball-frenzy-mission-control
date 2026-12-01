@@ -20,7 +20,7 @@ export default function PrivacyPage() {
       <p>The site remembers a few choices in your browser, these choices stay on your device:</p>
       <ul>
         <li>The story speed and whether sound is on.</li>
-        <li>Which news you last saw, so we can tell you what is new next time.</li>
+        <li>Which news you last saw and when you last visited, so we can tell you what is new next time.</li>
         <li>Whether you have already cleared the elephants from the case, so it does not ask again in the same visit.</li>
       </ul>
       <h2>Analytics</h2>

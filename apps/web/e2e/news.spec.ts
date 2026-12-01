@@ -5,13 +5,14 @@ test("a returning visitor hears what is new and can open the page", async ({ pag
     sessionStorage.setItem("ff-promo-seen", "1");
     if (!sessionStorage.getItem("news-set")) {
       localStorage.setItem("furball-news-seen", "2026-11-01-old");
+      localStorage.setItem("furball-last-visit", String(Date.now() - 2 * 86400000));
       sessionStorage.setItem("news-set", "1");
     }
   });
   await page.goto("/missions");
   const card = page.getByRole("complementary", { name: "Welcome back" });
   await expect(card).toBeInViewport();
-  await card.getByRole("link", { name: "What's new" }).click();
+  await card.getByRole("link", { name: "See what's new" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "What's new" })).toBeVisible();
   await expect(card).toHaveCount(0);
 });
