@@ -32,3 +32,16 @@ services:
       api:
         condition: service_healthy
     restart: unless-stopped
+
+  # Unit tests and lint without anything installed on the host:
+  # docker compose -f infra/docker-compose.yml run --rm --build web-test
+  web-test:
+    profiles: ["test"]
+    build:
+      context: ../apps/web
+      target: deps
+    volumes:
+      - ../apps/web:/app
+      - /app/node_modules
+      - /app/.next
+    command: sh -c "pnpm test && pnpm lint"

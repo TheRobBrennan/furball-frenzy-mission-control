@@ -26,6 +26,12 @@ export default function LegalLinks({ inline = false }: { inline?: boolean }) {
       <Link href="/terms" className={link}>
         Terms of use
       </Link>
+      <span aria-hidden="true" className={inline ? "hidden" : "mx-2 text-white/30"}>
+        &middot;
+      </span>
+      <Link href="/whats-new" className={link}>
+        What&apos;s new
+      </Link>
     </>
   );
   if (inline) return <nav aria-label="Legal" className="flex shrink-0 flex-wrap items-center gap-x-4 text-white/75">{links}</nav>;
