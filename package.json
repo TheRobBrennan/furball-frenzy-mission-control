@@ -13,7 +13,9 @@
   },
   "homepage": "https://github.com/TheRobBrennan/furball-frenzy-mission-control#readme",
   "scripts": {
-    "open": "npm run open:web",
+    "open": "open https://github.com/TheRobBrennan/furball-frenzy-mission-control https://furball-frenzy.sploosh.ai https://furball-frenzy-nasa-space-apps-challenge-2026.sploosh.ai https://us.posthog.com/project/768669/home",
+    "open:repo": "open https://github.com/TheRobBrennan/furball-frenzy-mission-control",
+    "open:frozen": "open https://furball-frenzy-nasa-space-apps-challenge-2026.sploosh.ai",
     "open:web": "open https://furball-frenzy.sploosh.ai",
     "open:posthog": "open https://us.posthog.com/project/768669/home",
     "start": "make up-d",
