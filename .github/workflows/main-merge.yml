@@ -121,22 +121,19 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           PR=${{ needs.version-bump.outputs.pr_number }}
-          timeout=600
-          while [ $timeout -gt 0 ]; do
-            STATUSES=$(gh pr view "$PR" --json statusCheckRollup --jq '.statusCheckRollup.[].state')
-            if echo "$STATUSES" | grep -q "PENDING"; then
-              sleep 10; timeout=$((timeout - 10)); continue
-            fi
-            if echo "$STATUSES" | grep -q "FAILURE"; then
-              echo "Some checks failed"; exit 1
-            fi
-            BRANCH_NAME=$(gh pr view "$PR" --json headRefName --jq '.headRefName')
-            gh pr merge "$PR" --merge
-            git push origin --delete "$BRANCH_NAME"
-            exit 0
-          done
-          echo "Timeout waiting for checks"
-          exit 1
+          # Watch the checks until they finish, stopping after 10 minutes. A PR with no checks at all is fine.
+          set +e
+          OUTPUT=$(timeout 600 gh pr checks "$PR" --watch --fail-fast 2>&1)
+          STATUS=$?
+          set -e
+          echo "$OUTPUT"
+          if [ "$STATUS" -ne 0 ] && ! echo "$OUTPUT" | grep -q "no checks reported"; then
+            echo "Checks failed or timed out"; exit 1
+          fi
+
+          BRANCH_NAME=$(gh pr view "$PR" --json headRefName --jq '.headRefName')
+          gh pr merge "$PR" --merge
+          git push origin --delete "$BRANCH_NAME"
 
   # A version-bump merge made with GITHUB_TOKEN does not trigger workflows, so production is started
   # from here once that merge is in. workflow_dispatch is the exception GitHub allows, and it gives the
