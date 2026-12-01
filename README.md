@@ -35,6 +35,16 @@ The live site follows `main` at furball-frenzy.sploosh.ai. The code submitted to
 Challenge is frozen at furball-frenzy-nasa-space-apps-challenge-2026.sploosh.ai, see
 [docs/deployment/frozen-release.md](docs/deployment/frozen-release.md).
 
+## Open the app
+
+On macOS, these commands open the app and its PostHog project in your default browser.
+
+```bash
+npm run open  # Alias for open:web
+npm run open:web
+npm run open:posthog
+```
+
 ## Run it
 
 Needs Docker.

@@ -13,6 +13,9 @@
   },
   "homepage": "https://github.com/TheRobBrennan/furball-frenzy-mission-control#readme",
   "scripts": {
+    "open": "npm run open:web",
+    "open:web": "open https://furball-frenzy.sploosh.ai",
+    "open:posthog": "open https://us.posthog.com/project/768669/home",
     "start": "make up-d",
     "stop": "make down",
     "restart": "make down && make up-d",
