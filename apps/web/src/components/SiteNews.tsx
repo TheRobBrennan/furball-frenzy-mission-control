@@ -1,9 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import LunarRover from "@/components/fleet/LunarRover";
 import { captureNews } from "@/lib/analytics";
-import { markNewsSeen, newReleases, readSeenNews, releases, unseenReleases, type Release } from "@/lib/releases";
+import { newReleases, type Release } from "@/lib/releases";
 import { getVersionInfo } from "@/lib/version";
 
 const CHECK_EVERY_MS = 10 * 60 * 1000;
@@ -15,7 +14,7 @@ function Card({ children, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       {...props}
-      className="fixed inset-x-3 bottom-20 z-40 mx-auto max-h-[calc(100dvh-6rem)] max-w-md overflow-y-auto rounded-2xl border border-white/20 bg-space p-4 text-center text-white shadow-2xl shadow-black/60"
+      className="fixed inset-x-3 bottom-20 z-[70] mx-auto max-h-[calc(100dvh-6rem)] max-w-md overflow-y-auto rounded-2xl border border-white/20 bg-space p-4 text-center text-white shadow-2xl shadow-black/60"
     >
       {children}
     </div>
@@ -45,19 +44,6 @@ export default function SiteNews({ reload = () => window.location.reload() }: { 
   const [latest, setLatest] = useState<string | null>(null);
   const [changes, setChanges] = useState<Release[]>([]);
   const [dismissed, setDismissed] = useState<string | null>(null);
-  const [missed, setMissed] = useState<Release[]>([]);
-
-  useEffect(() => {
-    const seen = readSeenNews();
-    if (!seen) {
-      markNewsSeen();
-      return;
-    }
-    const unseen = unseenReleases(seen);
-    // This is a one-time read from browser storage after hydration.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (unseen.length) setMissed(unseen);
-  }, []);
 
   const check = useCallback(async () => {
     if (document.visibilityState !== "visible" || !navigator.onLine) return;
@@ -75,10 +61,12 @@ export default function SiteNews({ reload = () => window.location.reload() }: { 
   }, []);
 
   useEffect(() => {
+    const initialCheck = window.setTimeout(() => void check(), 0);
     const timer = setInterval(check, CHECK_EVERY_MS);
     document.addEventListener("visibilitychange", check);
     window.addEventListener("focus", check);
     return () => {
+      clearTimeout(initialCheck);
       clearInterval(timer);
       document.removeEventListener("visibilitychange", check);
       window.removeEventListener("focus", check);
@@ -91,38 +79,12 @@ export default function SiteNews({ reload = () => window.location.reload() }: { 
     if (update) captureNews("update_notice_shown");
   }, [update, latest]);
 
-  if (!update) {
-    if (!missed.length) return null;
-    const closeWelcome = () => {
-      markNewsSeen(releases[0]?.id);
-      setMissed([]);
-    };
-    return (
-      <Card role="status" aria-label="Welcome back">
-        <div className="mb-2 flex items-center justify-center gap-2 text-left">
-          <LunarRover
-            className="h-24 w-14 shrink-0"
-            viewBox="40 0 920 1650"
-            ariaLabel="The Polish elephants riding their lunar rover"
-          />
-          <p className="font-bold">Cześć, friend! We’ve been busy since your last visit:</p>
-        </div>
-        <Changes changes={missed} />
-        <p className="mt-2 text-xs text-white/65">Love, the Polish elephants 🐘🐘</p>
-        <div className="mt-3 flex items-center justify-center gap-2">
-          <a href="/whats-new" onClick={closeWelcome} className={primary}>See what&apos;s new</a>
-          <button type="button" className={secondary} onClick={closeWelcome}>Later</button>
-        </div>
-      </Card>
-    );
-  }
+  if (!update) return null;
 
   return (
     <Card role="status">
       <p className="font-bold">A new version is available</p>
-      <p className="font-mono text-xs text-white/65">
-        You have v{current}, the latest is v{latest}
-      </p>
+      <p className="font-mono text-xs text-white/65">You have v{current}, the latest is v{latest}</p>
       <Changes changes={changes} />
       <div className="mt-3 flex items-center justify-center gap-2">
         <button
@@ -130,7 +92,6 @@ export default function SiteNews({ reload = () => window.location.reload() }: { 
           className={primary}
           onClick={() => {
             captureNews("update_notice_refreshed");
-            if (changes.length) markNewsSeen(changes[0].id);
             reload();
           }}
         >
@@ -146,12 +107,10 @@ export default function SiteNews({ reload = () => window.location.reload() }: { 
         >
           Later
         </button>
-        {changes.length > 0 && (
-          // A full page load on purpose: it brings the new version along with the news.
-          <a href="/whats-new" className="inline-flex min-h-11 items-center whitespace-nowrap px-1 text-sm underline" onClick={() => captureNews("update_notice_opened")}>
-            What&apos;s new
-          </a>
-        )}
+        {/* A full page load on purpose: it brings the new version along with the news. */}
+        <a href="/whats-new" className="inline-flex min-h-11 items-center whitespace-nowrap px-1 text-sm underline" onClick={() => captureNews("update_notice_opened")}>
+          What&apos;s new
+        </a>
       </div>
     </Card>
   );

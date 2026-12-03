@@ -115,5 +115,7 @@ confirming that judges traffic stays out of it.
 
 ## New version notice
 
-`update_notice_shown`, `_refreshed`, `_dismissed` and `_opened` carry only the page path. They answer whether
-people take the new version and read What's new. `lib/releases.json` is the list of news.
+`welcome_back_shown`, `_opened` and `_dismissed` carry only the page path. They answer whether
+visitors see the elephant catch-up, open What's new, or dismiss it. `update_notice_shown`,
+`_refreshed`, `_dismissed` and `_opened` also carry only the page path and answer whether people
+take a new version and read What's new. `lib/releases.json` is the list of news.

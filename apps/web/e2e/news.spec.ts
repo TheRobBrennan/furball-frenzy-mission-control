@@ -1,12 +1,26 @@
 import { expect, test } from "@playwright/test";
 
-test("a returning visitor sees short summaries since their last visit", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("furball-news-seen", "2026-12-02-last-seen-release-news"));
-  await page.goto("/missions");
+test("a fresh browser sees the elephant welcome until it is dismissed", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("ff-promo-seen", "1"));
+  await page.goto("/");
 
-  const welcome = page.getByRole("status", { name: "Welcome back" });
+  const welcome = page.getByRole("complementary", { name: "Welcome back" });
+  await expect(welcome).toBeVisible();
+  await expect(welcome).toContainText("Cześć, friend! New since your last visit:");
+  await welcome.getByRole("button", { name: "Later" }).click();
+  await expect(welcome).toBeHidden();
+});
+
+test("a returning visitor sees short summaries since their last visit", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("furball-news-seen", "2026-12-02-last-seen-release-news");
+    sessionStorage.setItem("ff-promo-seen", "1");
+  });
+  await page.goto("/");
+
+  const welcome = page.getByRole("complementary", { name: "Welcome back" });
   await expect(welcome.getByRole("img", { name: "The Polish elephants riding their lunar rover" })).toBeVisible();
-  await expect(welcome).toContainText("Cześć, friend! We’ve been busy since your last visit:");
+  await expect(welcome).toContainText("Cześć, friend! New since your last visit:");
   await expect(welcome).toContainText("Love, the Polish elephants 🐘🐘");
   await expect(welcome).toContainText("Shared links now show a wide portrait of the Polish elephants and their lunar rover.");
   await expect(welcome).toContainText("A rover portrait for link previews");
@@ -20,9 +34,12 @@ test("a returning visitor sees short summaries since their last visit", async ({
 });
 
 test("the return summary fits phone, tablet, and desktop widths", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("furball-news-seen", "2026-12-02-last-seen-release-news"));
-  await page.goto("/missions");
-  const welcome = page.getByRole("status", { name: "Welcome back" });
+  await page.addInitScript(() => {
+    localStorage.setItem("furball-news-seen", "2026-12-02-last-seen-release-news");
+    sessionStorage.setItem("ff-promo-seen", "1");
+  });
+  await page.goto("/");
+  const welcome = page.getByRole("complementary", { name: "Welcome back" });
   await expect(welcome).toBeVisible();
 
   for (const width of [320, 375, 768, 1280]) {

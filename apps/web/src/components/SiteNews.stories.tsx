@@ -16,15 +16,3 @@ export const NewVersion: StoryObj<typeof meta> = {
     };
   },
 };
-
-export const WelcomeBack: StoryObj<typeof meta> = {
-  beforeEach: () => {
-    const key = "furball-news-seen";
-    const previous = window.localStorage.getItem(key);
-    window.localStorage.setItem(key, "2026-12-02-last-seen-release-news");
-    return () => {
-      if (previous === null) window.localStorage.removeItem(key);
-      else window.localStorage.setItem(key, previous);
-    };
-  },
-};

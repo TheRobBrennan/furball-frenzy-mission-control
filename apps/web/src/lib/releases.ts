@@ -6,6 +6,7 @@ export type Release = { id: string; date: string; title: string; detail: string 
 
 export const releases: Release[] = list;
 const SEEN_KEY = "furball-news-seen";
+const WELCOME_DISMISSED_KEY = "furball-welcome-dismissed";
 
 /** Releases published after the newest release this browser has seen. */
 export function unseenReleases(seen: string, all: Release[] = releases): Release[] {
@@ -27,6 +28,23 @@ export function markNewsSeen(id: string | undefined = releases[0]?.id) {
     if (id) window.localStorage.setItem(SEEN_KEY, id);
   } catch {
     // Storage can be blocked; the notice may appear again.
+  }
+}
+
+/** Whether this release's home-page welcome was explicitly dismissed or opened. */
+export function readWelcomeDismissed(): string | null {
+  try {
+    return window.localStorage.getItem(WELCOME_DISMISSED_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function markWelcomeDismissed(id: string | undefined = releases[0]?.id) {
+  try {
+    if (id) window.localStorage.setItem(WELCOME_DISMISSED_KEY, id);
+  } catch {
+    // Storage is blocked, so the welcome may appear again on the next visit.
   }
 }
 

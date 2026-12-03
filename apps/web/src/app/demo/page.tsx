@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import GamePageNav from "@/components/GamePageNav";
 
 export const metadata: Metadata = {
   title: "The 30 second demo | Furball Frenzy: Mission Control",
@@ -10,8 +9,6 @@ export const metadata: Metadata = {
 /** The 30 second demo video, at a public link with no login, for the Space Apps submission. */
 export default function DemoPage() {
   return (
-    <>
-    <GamePageNav />
     <main id="top" className="mx-auto w-full max-w-4xl flex-1 px-4 py-5 sm:px-6 sm:py-8">
       <h1 className="text-3xl font-black leading-tight text-white sm:text-5xl">The 30 second demo</h1>
       <p className="mt-2 text-lg text-white/80">
@@ -51,6 +48,5 @@ export default function DemoPage() {
         </a>
       </div>
     </main>
-    </>
   );
 }

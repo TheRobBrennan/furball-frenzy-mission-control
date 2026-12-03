@@ -112,6 +112,9 @@ export function paradeFunnel() {
 }
 
 export type NewsEvent =
+  | "welcome_back_shown"
+  | "welcome_back_opened"
+  | "welcome_back_dismissed"
   | "update_notice_shown"
   | "update_notice_refreshed"
   | "update_notice_dismissed"
