@@ -22,6 +22,11 @@
       "screenshots": ["missions-desktop", "missions-mobile"]
     },
     {
+      "name": "parade-invite",
+      "paths": ["apps/web/src/components/parade/ParadeInvite.tsx"],
+      "screenshots": ["home-desktop", "home-mobile"]
+    },
+    {
       "name": "global-layout",
       "paths": ["apps/web/src/app/layout.tsx", "apps/web/src/app/globals.css"],
       "screenshots": ["home-desktop", "home-mobile", "privacy-desktop", "privacy-mobile", "whats-new-desktop", "whats-new-mobile"]
