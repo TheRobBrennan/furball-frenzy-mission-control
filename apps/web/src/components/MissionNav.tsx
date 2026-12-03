@@ -347,7 +347,7 @@ export default function MissionNav() {
           onClick={() => setMenu((v) => !v)}
           className="case-pulse mb-1 min-h-10 rounded-lg bg-amber px-3 py-1.5 font-mono text-xs font-semibold text-space lg:hidden"
         >
-          {menu ? "Close" : "Mission menu"}
+          {menu ? "Close" : "Menu"}
         </button>
         <GameSettings />
       </div>

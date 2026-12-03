@@ -44,6 +44,7 @@ test("the return summary fits phone, tablet, and desktop widths", async ({ page 
 
   for (const width of [320, 375, 768, 1280]) {
     await page.setViewportSize({ width, height: 640 });
+    if (width <= 375) await expect(page.getByRole("button", { name: "Menu" })).toBeVisible();
     const layout = await page.evaluate(() => ({
       viewportWidth: window.innerWidth,
       documentWidth: document.documentElement.scrollWidth,
