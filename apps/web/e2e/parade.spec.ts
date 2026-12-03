@@ -11,6 +11,24 @@ test("the home page invites visitors to the parade", async ({ page }) => {
   await expect(page.getByTestId("parade-start")).toBeVisible();
 });
 
+test("the home page shares the elephant rover image on social platforms", async ({ page }) => {
+  await page.goto("/");
+  const openGraphImage = page.locator('meta[property="og:image"]');
+  const twitterImage = page.locator('meta[name="twitter:image"]');
+  await expect(openGraphImage).toHaveAttribute("content", /opengraph-image/);
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute("content", /elephants.*rover/i);
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+  await expect(twitterImage).toHaveAttribute("content", /twitter-image/);
+
+  for (const imageMeta of [openGraphImage, twitterImage]) {
+    const imageUrl = new URL((await imageMeta.getAttribute("content"))!, page.url());
+    const localImageUrl = `${new URL(page.url()).origin}${imageUrl.pathname}${imageUrl.search}`;
+    const response = await page.request.get(localImageUrl);
+    expect(response.ok()).toBeTruthy();
+    expect(response.headers()["content-type"]).toContain("image/png");
+  }
+});
+
 test("the home page features the Polish elephants driving their rover without the new sticker", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("ff-promo-seen", "1"));
   await page.goto("/");

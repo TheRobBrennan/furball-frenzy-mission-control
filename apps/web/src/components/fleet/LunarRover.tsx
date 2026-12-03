@@ -4,16 +4,27 @@
 // a grey tool box up front, twin lights on each side, and a little display. The coordinates follow
 // the photo. The official ESA deep-space logotype is on the hood; a forward-facing panel carries
 // enlarged Polish and U.S. flags.
+import type { CSSProperties } from "react";
+
 const OUTLINE = "#0a0f1c";
 const SW = 9;
 
-export default function LunarRover({ className = "h-auto w-full" }: { className?: string }) {
+export default function LunarRover({
+  className = "h-auto w-full",
+  style,
+  esaLogoHref = "/images/esa-logo.svg",
+}: {
+  className?: string;
+  style?: CSSProperties;
+  esaLogoHref?: string;
+}) {
   return (
     <svg
       viewBox="40 40 920 2040"
       role="img"
       aria-label="The elephants' lunar rover with both Polish elephants stacked on top of each other, driving; official ESA mark on the hood and enlarged Polish and U.S. flags on the forward-facing panel"
       className={className}
+      style={style}
     >
       <defs>
         <linearGradient id="rover-lid" x1="0" y1="0" x2="0" y2="1">
@@ -69,7 +80,7 @@ export default function LunarRover({ className = "h-auto w-full" }: { className?
         <path d="M 384,1642 L 824,1634 L 802,1722 L 346,1732 Z" fill="#cdd4de" stroke="#6c7686" strokeWidth="6" strokeLinejoin="round" />
 
         {/* Official ESA deep-space logotype, enlarged and centered on the hood like the reference rover. */}
-        <image href="/images/esa-logo.svg" x="356" y="1520" width="320" height="116" preserveAspectRatio="xMidYMid meet" />
+        <image href={esaLogoHref} x="356" y="1520" width="320" height="116" preserveAspectRatio="xMidYMid meet" />
         <path d="M 350,1638 L 840,1630" fill="none" stroke="#626d7c" strokeWidth="7" strokeLinecap="round" />
 
         {/* The forward-facing panel gives the Polish and U.S. flags equal, readable space. */}
