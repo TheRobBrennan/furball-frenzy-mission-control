@@ -15,7 +15,7 @@ function Card({ children, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       {...props}
-      className="fixed inset-x-3 bottom-20 z-40 mx-auto max-w-md rounded-2xl border border-white/20 bg-space p-4 text-center text-white shadow-2xl shadow-black/60"
+      className="fixed inset-x-3 bottom-20 z-40 mx-auto max-h-[calc(100dvh-6rem)] max-w-md overflow-y-auto rounded-2xl border border-white/20 bg-space p-4 text-center text-white shadow-2xl shadow-black/60"
     >
       {children}
     </div>
@@ -101,8 +101,8 @@ export default function SiteNews({ reload = () => window.location.reload() }: { 
       <Card role="status" aria-label="Welcome back">
         <div className="mb-2 flex items-center justify-center gap-2 text-left">
           <LunarRover
-            className="h-20 w-14 shrink-0"
-            viewBox="40 450 920 1350"
+            className="h-24 w-14 shrink-0"
+            viewBox="40 0 920 1650"
             ariaLabel="The Polish elephants riding their lunar rover"
           />
           <p className="font-bold">Cześć, friend! We’ve been busy since your last visit:</p>
