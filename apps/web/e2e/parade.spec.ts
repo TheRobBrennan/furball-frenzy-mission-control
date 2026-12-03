@@ -17,9 +17,9 @@ test("the home page features the Polish elephants driving their rover without th
   await expect(feature).toBeVisible();
   await expect(feature).toBeInViewport();
   await expect(feature.getByTestId("lively-earth")).toBeAttached();
-  await expect(feature.getByRole("img", { name: /both Polish elephants stacked on top/ })).toBeVisible();
-  await expect(feature.locator("svg text").filter({ hasText: "esa" })).toBeVisible();
-  await expect(feature.locator("svg text").filter({ hasText: "ASP" })).toBeVisible();
+  await expect(feature.getByRole("img", { name: /official ESA mark on the hood and enlarged Polish and U\.S\. flags/ })).toBeVisible();
+  await expect(feature.locator('image[href="/images/esa-logo.svg"]')).toHaveAttribute("width", "320");
+  await expect(feature.locator('svg g[transform="translate(390 1642)"] > g')).toHaveCount(2);
   await expect(feature.getByTestId("new-sticker")).toHaveCount(0);
   for (const width of [320, 375, 768, 1280]) {
     await page.setViewportSize({ width, height: 812 });

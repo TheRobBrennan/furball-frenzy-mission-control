@@ -2,7 +2,8 @@
 // stacked on the other, driving together, the Bunny system, safety and silliness first. The rover
 // is the toy lunar buggy the real one is built from, seen head on: big knobbly tires, a gold axle,
 // a grey tool box up front, twin lights on each side, and a little display. The coordinates follow
-// the photo. The ESA mark is redrawn from Rob's reference photo; the ASP badge and flag panel are custom.
+// the photo. The official ESA deep-space logotype is on the hood; a forward-facing panel carries
+// enlarged Polish and U.S. flags.
 const OUTLINE = "#0a0f1c";
 const SW = 9;
 
@@ -11,7 +12,7 @@ export default function LunarRover({ className = "h-auto w-full" }: { className?
     <svg
       viewBox="40 40 920 2040"
       role="img"
-      aria-label="The elephants' lunar rover with both Polish elephants stacked on top of each other, driving; ESA mark on the hood and Polish flag, ASP badge, and U.S. flag on the forward-facing panel"
+      aria-label="The elephants' lunar rover with both Polish elephants stacked on top of each other, driving; official ESA mark on the hood and enlarged Polish and U.S. flags on the forward-facing panel"
       className={className}
     >
       <defs>
@@ -65,35 +66,27 @@ export default function LunarRover({ className = "h-auto w-full" }: { className?
         <path d="M 262,1806 V1878 M 296,1804 V1880" stroke="#b5832a" strokeWidth="6" />
         <path d="M 335,1738 L 800,1732 L 790,1796 L 350,1804 Z" fill="#6c7686" stroke={OUTLINE} strokeWidth={SW} strokeLinejoin="round" />
         <path d="M 268,1604 L 342,1526 L 692,1518 Q 770,1560 848,1624 L 838,1736 L 330,1744 Z" fill="url(#rover-lid)" stroke={OUTLINE} strokeWidth={SW} strokeLinejoin="round" />
-        <path d="M 384,1620 L 824,1612 L 802,1722 L 346,1732 Z" fill="#cdd4de" stroke="#6c7686" strokeWidth="6" strokeLinejoin="round" />
+        <path d="M 384,1642 L 824,1634 L 802,1722 L 346,1732 Z" fill="#cdd4de" stroke="#6c7686" strokeWidth="6" strokeLinejoin="round" />
 
-        {/* ESA sticker on the hood, modeled on the rover in Rob's reference photo. */}
-        <g transform="translate(380 1522) skewY(-1)">
-          <rect width="340" height="80" rx="10" fill="#edf1f4" stroke="#7c8793" strokeWidth="5" />
-          <circle cx="42" cy="40" r="32" fill="#174b8b" />
-          <path d="M 20,45 Q 37,18 64,36 Q 47,31 36,54 Q 53,41 67,47" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
-          <text x="88" y="59" fill="#174b8b" fontFamily="Arial, sans-serif" fontSize="64" fontWeight="700" letterSpacing="-2">esa</text>
-        </g>
+        {/* Official ESA deep-space logotype, enlarged and centered on the hood like the reference rover. */}
+        <image href="/images/esa-logo.svg" x="356" y="1520" width="320" height="116" preserveAspectRatio="xMidYMid meet" />
+        <path d="M 350,1638 L 840,1630" fill="none" stroke="#626d7c" strokeWidth="7" strokeLinecap="round" />
 
-        {/* The forward-facing panel carries the Polish flag, ASP badge, and U.S. flag. */}
-        <g transform="translate(380 1628)" stroke="#293244" strokeWidth="4" strokeLinejoin="round">
+        {/* The forward-facing panel gives the Polish and U.S. flags equal, readable space. */}
+        <g transform="translate(390 1642)" stroke="#293244" strokeWidth="4" strokeLinejoin="round">
           <g>
-            <rect width="108" height="80" fill="#fff" />
-            <rect y="40" width="108" height="40" fill="#dc143c" />
+            <rect width="176" height="88" fill="#fff" />
+            <rect y="44" width="176" height="44" fill="#dc143c" />
           </g>
-          <g transform="translate(120 0)">
-            <rect width="166" height="80" rx="10" fill="#d5a53a" />
-            <path d="M 24,40 38,9 52,40 38,71Z" fill="#fff1bd" stroke="none" />
-            <text x="108" y="53" textAnchor="middle" fill="#182138" stroke="none" fontFamily="Arial, sans-serif" fontSize="36" fontWeight="900">ASP</text>
-          </g>
-          <g transform="translate(302 0)">
-            <rect width="108" height="80" fill="#fff" />
-            <path d="M 0,9 H108 M 0,27 H108 M 0,45 H108 M 0,63 H108" stroke="#b22234" strokeWidth="10" />
-            <path d="M 0,0 H48 V43 H0 Z" fill="#3c3b6e" />
-            <circle cx="14" cy="12" r="3" fill="#fff" stroke="none" />
-            <circle cx="31" cy="12" r="3" fill="#fff" stroke="none" />
-            <circle cx="14" cy="31" r="3" fill="#fff" stroke="none" />
-            <circle cx="31" cy="31" r="3" fill="#fff" stroke="none" />
+          <g transform="translate(220 0)">
+            <rect width="176" height="88" fill="#fff" />
+            <path d="M 0,6 H176 M 0,18 H176 M 0,30 H176 M 0,42 H176 M 0,54 H176 M 0,66 H176 M 0,78 H176" stroke="#b22234" strokeWidth="8" />
+            <path d="M 0,0 H78 V48 H0 Z" fill="#3c3b6e" />
+            <g fill="#fff" stroke="none">
+              <circle cx="13" cy="11" r="2.5" /><circle cx="39" cy="11" r="2.5" /><circle cx="65" cy="11" r="2.5" />
+              <circle cx="26" cy="24" r="2.5" /><circle cx="52" cy="24" r="2.5" />
+              <circle cx="13" cy="37" r="2.5" /><circle cx="39" cy="37" r="2.5" /><circle cx="65" cy="37" r="2.5" />
+            </g>
           </g>
         </g>
 
