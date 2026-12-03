@@ -5,8 +5,19 @@ test("the home page invites visitors to the parade", async ({ page }) => {
   await page.goto("/");
   const invite = page.getByTestId("parade-invite").filter({ visible: true });
   await expect(invite).toBeInViewport();
+  await expect(invite.getByText("A special treat")).toBeVisible();
+  await expect(invite.getByText(/New: A special treat/i)).toHaveCount(0);
   await invite.click();
   await expect(page.getByTestId("parade-start")).toBeVisible();
+});
+
+test("What's new matches Mission Control and keeps the return path obvious", async ({ page }) => {
+  await page.goto("/whats-new");
+  await expect(page.getByRole("heading", { name: "What's new" })).toBeVisible();
+  await expect(page.getByText("Mission Control dispatches")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Catch up on what is new" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /back to mission control/i }).first()).toBeInViewport();
+  await expect(page.getByRole("link", { name: /return to mission control/i })).toHaveAttribute("href", "/");
 });
 
 test("a tap on the street sets off a firework", async ({ page }) => {
