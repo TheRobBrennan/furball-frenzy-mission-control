@@ -13,16 +13,20 @@ export default function LunarRover({
   className = "h-auto w-full",
   style,
   esaLogoHref = "/images/esa-logo.svg",
+  viewBox = "40 40 920 2040",
+  ariaLabel = "The elephants' lunar rover with both Polish elephants stacked on top of each other, driving; official ESA mark on the hood and enlarged Polish and U.S. flags on the forward-facing panel",
 }: {
   className?: string;
   style?: CSSProperties;
   esaLogoHref?: string;
+  viewBox?: string;
+  ariaLabel?: string;
 }) {
   return (
     <svg
-      viewBox="40 40 920 2040"
+      viewBox={viewBox}
       role="img"
-      aria-label="The elephants' lunar rover with both Polish elephants stacked on top of each other, driving; official ESA mark on the hood and enlarged Polish and U.S. flags on the forward-facing panel"
+      aria-label={ariaLabel}
       className={className}
       style={style}
     >

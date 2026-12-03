@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import LunarRover from "@/components/fleet/LunarRover";
 import { captureNews } from "@/lib/analytics";
 import { markNewsSeen, newReleases, readSeenNews, releases, unseenReleases, type Release } from "@/lib/releases";
 import { getVersionInfo } from "@/lib/version";
@@ -28,7 +29,7 @@ function Changes({ changes }: { changes: Release[] }) {
       {changes.slice(0, SHOWN).map((change) => (
         <li key={change.id}>
           <span className="font-bold">{change.title}</span>
-          <span className="mt-0.5 block text-xs leading-relaxed text-white/75">{change.detail}</span>
+          <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-white/75">{change.detail}</span>
         </li>
       ))}
       {changes.length > SHOWN && <li className="text-xs text-white/65">and {changes.length - SHOWN} more</li>}
@@ -98,7 +99,14 @@ export default function SiteNews({ reload = () => window.location.reload() }: { 
     };
     return (
       <Card role="status" aria-label="Welcome back">
-        <p className="font-bold">Cześć, friend! We’ve been busy since your last visit:</p>
+        <div className="mb-2 flex items-center justify-center gap-2 text-left">
+          <LunarRover
+            className="h-20 w-14 shrink-0"
+            viewBox="40 450 920 1350"
+            ariaLabel="The Polish elephants riding their lunar rover"
+          />
+          <p className="font-bold">Cześć, friend! We’ve been busy since your last visit:</p>
+        </div>
         <Changes changes={missed} />
         <p className="mt-2 text-xs text-white/65">Love, the Polish elephants 🐘🐘</p>
         <div className="mt-3 flex items-center justify-center gap-2">

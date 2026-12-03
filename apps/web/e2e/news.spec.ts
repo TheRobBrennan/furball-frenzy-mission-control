@@ -5,9 +5,10 @@ test("a returning visitor sees short summaries since their last visit", async ({
   await page.goto("/missions");
 
   const welcome = page.getByRole("status", { name: "Welcome back" });
+  await expect(welcome.getByRole("img", { name: "The Polish elephants riding their lunar rover" })).toBeVisible();
   await expect(welcome).toContainText("Cześć, friend! We’ve been busy since your last visit:");
   await expect(welcome).toContainText("Love, the Polish elephants 🐘🐘");
-  await expect(welcome).toContainText("Link previews now feature a 1200 by 630 portrait of the Polish elephants and their lunar rover.");
+  await expect(welcome).toContainText("Shared links now show a wide portrait of the Polish elephants and their lunar rover.");
   await expect(welcome).toContainText("A rover portrait for link previews");
   await expect(welcome).toContainText("The elephants take their rover for a spin");
   await expect(welcome).toContainText("What's new returns to Mission Control");
@@ -15,7 +16,7 @@ test("a returning visitor sees short summaries since their last visit", async ({
 
   await welcome.getByRole("link", { name: "See what's new" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "What's new" })).toBeVisible();
-  await expect(page.getByRole("main").getByText("Link previews now feature a 1200 by 630 portrait", { exact: false })).toBeVisible();
+  await expect(page.getByRole("main").getByText("Shared links now show a wide portrait", { exact: false })).toBeVisible();
 });
 
 test("the return summary fits phone, tablet, and desktop widths", async ({ page }) => {

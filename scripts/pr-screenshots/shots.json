@@ -4,7 +4,7 @@
     {
       "name": "welcome-back",
       "paths": ["apps/web/src/components/SiteNews.tsx", "apps/web/src/lib/releases.ts", "apps/web/src/lib/releases.json"],
-      "screenshots": ["welcome-back-desktop", "welcome-back-mobile"]
+      "screenshots": ["welcome-back-320", "welcome-back-mobile", "welcome-back-tablet", "welcome-back-desktop"]
     },
     {
       "name": "privacy",

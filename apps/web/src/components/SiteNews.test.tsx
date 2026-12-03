@@ -27,9 +27,10 @@ describe("site news", () => {
     render(<SiteNews />);
 
     const welcome = screen.getByRole("status", { name: "Welcome back" });
+    expect(screen.getByRole("img", { name: "The Polish elephants riding their lunar rover" })).toBeInTheDocument();
     expect(welcome).toHaveTextContent("Cześć, friend! We’ve been busy since your last visit:");
     expect(welcome).toHaveTextContent("Love, the Polish elephants 🐘🐘");
-    expect(welcome).toHaveTextContent("Link previews now feature a 1200 by 630 portrait of the Polish elephants and their lunar rover.");
+    expect(welcome).toHaveTextContent("Shared links now show a wide portrait of the Polish elephants and their lunar rover.");
     expect(welcome).toHaveTextContent("A rover portrait for link previews");
     expect(welcome).toHaveTextContent("The elephants take their rover for a spin");
     expect(welcome).toHaveTextContent("What's new returns to Mission Control");
