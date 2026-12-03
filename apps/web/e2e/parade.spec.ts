@@ -37,7 +37,6 @@ test("What's new matches Mission Control and keeps the return path obvious", asy
   await expect(page.getByRole("link", { name: /back to mission control/i }).first()).toBeInViewport();
   await expect(page.getByRole("link", { name: /return to mission control/i })).toHaveAttribute("href", "/");
 });
-});
 
 test("a tap on the street sets off a firework", async ({ page }) => {
   await page.goto("/missions/parade/thanksgiving-2026");
