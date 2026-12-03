@@ -37,7 +37,8 @@ fi
 echo "Selected screenshots: $SHOT_NAMES"
 
 capture_ref() {
-  local label="$1" ref="$2" port="$3" tree="$WORK/$label" app="$WORK/$label/$APP_REL"
+  local label="$1" ref="$2" port="$3"
+  local tree="$WORK/$label" app="$WORK/$label/$APP_REL"
   git -C "$REPO" worktree add --detach "$tree" "$ref" >/dev/null
   # The base may predate this capture setup; use the head's configuration and test.
   mkdir -p "$app/e2e" "$tree/scripts/pr-screenshots"
