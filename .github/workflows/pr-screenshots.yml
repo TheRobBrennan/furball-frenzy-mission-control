@@ -70,7 +70,7 @@ jobs:
           SHOT_SHA="${HEAD_SHA::7}" ./scripts/pr-screenshots/publish.sh "$PR_NUMBER" screenshots > table.md
           {
             echo '<!-- pr-screenshots:start -->'
-            echo '## Screenshots, before and after'
+            echo '## Screenshots'
             echo
             echo "Built from `${{ github.base_ref }}` and `${HEAD_SHA::7}`; automatically refreshed on each push."
             echo 'Only screens mapped to files changed by this PR are included. Mappings are in `scripts/pr-screenshots/shots.json`.'
