@@ -49,7 +49,7 @@ test("the home page features the Polish elephants driving their rover without th
 
 test("What's new matches Mission Control and keeps the return path obvious", async ({ page }) => {
   await page.goto("/whats-new");
-  await expect(page.getByRole("heading", { name: "What's new" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What's new", exact: true })).toBeVisible();
   await expect(page.getByText("Mission Control dispatches")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Catch up on what is new" })).toBeVisible();
   await expect(page.getByRole("link", { name: /back to mission control/i }).first()).toBeInViewport();

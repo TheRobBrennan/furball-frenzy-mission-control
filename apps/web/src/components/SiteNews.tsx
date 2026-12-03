@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import LunarRover from "@/components/fleet/LunarRover";
 import { captureNews } from "@/lib/analytics";
 import { markNewsSeen, newReleases, readSeenNews, releases, unseenReleases, type Release } from "@/lib/releases";
 import { getVersionInfo } from "@/lib/version";
@@ -14,7 +15,7 @@ function Card({ children, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       {...props}
-      className="fixed inset-x-3 bottom-20 z-40 mx-auto max-w-md rounded-2xl border border-white/20 bg-space p-4 text-center text-white shadow-2xl shadow-black/60"
+      className="fixed inset-x-3 bottom-20 z-40 mx-auto max-h-[calc(100dvh-6rem)] max-w-md overflow-y-auto rounded-2xl border border-white/20 bg-space p-4 text-center text-white shadow-2xl shadow-black/60"
     >
       {children}
     </div>
@@ -24,11 +25,14 @@ function Card({ children, ...props }: React.ComponentProps<"div">) {
 function Changes({ changes }: { changes: Release[] }) {
   if (!changes.length) return null;
   return (
-    <ul className="mt-1 text-sm">
+    <ul className="mt-2 space-y-2 text-left text-sm">
       {changes.slice(0, SHOWN).map((change) => (
-        <li key={change.id}>&bull; {change.title}</li>
+        <li key={change.id}>
+          <span className="font-bold">{change.title}</span>
+          <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-white/75">{change.detail}</span>
+        </li>
       ))}
-      {changes.length > SHOWN && <li>and {changes.length - SHOWN} more</li>}
+      {changes.length > SHOWN && <li className="text-xs text-white/65">and {changes.length - SHOWN} more</li>}
     </ul>
   );
 }
@@ -95,8 +99,16 @@ export default function SiteNews({ reload = () => window.location.reload() }: { 
     };
     return (
       <Card role="status" aria-label="Welcome back">
-        <p className="font-bold">Welcome back! New since you last saw the news:</p>
+        <div className="mb-2 flex items-center justify-center gap-2 text-left">
+          <LunarRover
+            className="h-24 w-14 shrink-0"
+            viewBox="40 0 920 1650"
+            ariaLabel="The Polish elephants riding their lunar rover"
+          />
+          <p className="font-bold">Cześć, friend! We’ve been busy since your last visit:</p>
+        </div>
         <Changes changes={missed} />
+        <p className="mt-2 text-xs text-white/65">Love, the Polish elephants 🐘🐘</p>
         <div className="mt-3 flex items-center justify-center gap-2">
           <a href="/whats-new" onClick={closeWelcome} className={primary}>See what&apos;s new</a>
           <button type="button" className={secondary} onClick={closeWelcome}>Later</button>
