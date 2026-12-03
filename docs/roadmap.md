@@ -158,6 +158,7 @@ Dead concerts at Soldier Field.
 - [x] **The Seattle crew bops around the city**, Seattle landmarks as places and backdrops: the
   Space Needle, Pike Place Market, and Climate Pledge Arena, a favorite of Kraken Bear.
 - Furballs join along the way, more of the Seattle crew, Fuzzy Brown Bear, and others.
+- [ ] **A Furball Christmas surprise.** Brainstorm a warm, playful holiday moment or mini-mission for the crew before deciding what to build.
 - **Mini-game: dice races.** Race the toy fleet Micro Machines style on a tabletop racetrack, rolling
   dice, straight or diagonal, like the Daytona 500 board game. See `characters.md`.
 - **Mini-game: drone races** through gates around the launch sites, with B, Optimus, Blades, and Blurr.

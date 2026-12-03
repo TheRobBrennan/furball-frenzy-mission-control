@@ -42,7 +42,7 @@ test("the Missions tab on the home page lists both missions", async ({ page }) =
   if (page.viewportSize()!.width < 1024) await nav.getByRole("button", { name: "Mission menu" }).click();
   await nav.getByRole("link", { name: "Missions", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Missions", level: 1 })).toBeVisible();
-  await expect(page.getByTestId("new-sticker")).toBeVisible();
+  await expect(page.getByTestId("new-sticker")).toHaveCount(0);
   await expect(page.getByRole("link", { name: /start the mission/i })).toHaveAttribute("href", "/missions/lunar-south-pole");
   await expect(page.getByRole("link", { name: /watch the parade/i })).toHaveAttribute("href", "/missions/parade/thanksgiving-2026");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);

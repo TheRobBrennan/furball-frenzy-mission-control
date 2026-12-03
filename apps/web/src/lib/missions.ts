@@ -1,6 +1,6 @@
 // Every mission a visitor can play, in the order they arrived. The Missions page and its tests read this.
 
-export type Mission = { id: string; number: number; href: string; title: string; summary: string; action: string; image: { src: string; alt: string }; isNew?: boolean };
+export type Mission = { id: string; number: number; href: string; title: string; summary: string; action: string; image: { src: string; alt: string } };
 
 export const missions: Mission[] = [
   {
@@ -21,6 +21,5 @@ export const missions: Mission[] = [
     action: "Watch the parade",
     // The empty street, so the balloons stay a surprise.
     image: { src: "/images/parade/street.jpg", alt: "A city street roped off with barriers, crowds waiting for the parade" },
-    isNew: true,
   },
 ];
