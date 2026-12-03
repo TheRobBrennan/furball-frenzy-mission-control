@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { captureNews } from "@/lib/analytics";
-import { newReleases, type Release } from "@/lib/releases";
+import { markNewsSeen, newReleases, readSeenNews, releases, unseenReleases, type Release } from "@/lib/releases";
 import { getVersionInfo } from "@/lib/version";
 
 const CHECK_EVERY_MS = 10 * 60 * 1000;
@@ -41,6 +41,19 @@ export default function SiteNews({ reload = () => window.location.reload() }: { 
   const [latest, setLatest] = useState<string | null>(null);
   const [changes, setChanges] = useState<Release[]>([]);
   const [dismissed, setDismissed] = useState<string | null>(null);
+  const [missed, setMissed] = useState<Release[]>([]);
+
+  useEffect(() => {
+    const seen = readSeenNews();
+    if (!seen) {
+      markNewsSeen();
+      return;
+    }
+    const unseen = unseenReleases(seen);
+    // This is a one-time read from browser storage after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (unseen.length) setMissed(unseen);
+  }, []);
 
   const check = useCallback(async () => {
     if (document.visibilityState !== "visible" || !navigator.onLine) return;
@@ -74,7 +87,23 @@ export default function SiteNews({ reload = () => window.location.reload() }: { 
     if (update) captureNews("update_notice_shown");
   }, [update, latest]);
 
-  if (!update) return null;
+  if (!update) {
+    if (!missed.length) return null;
+    const closeWelcome = () => {
+      markNewsSeen(releases[0]?.id);
+      setMissed([]);
+    };
+    return (
+      <Card role="status" aria-label="Welcome back">
+        <p className="font-bold">Welcome back! New since you last saw the news:</p>
+        <Changes changes={missed} />
+        <div className="mt-3 flex items-center justify-center gap-2">
+          <a href="/whats-new" onClick={closeWelcome} className={primary}>See what&apos;s new</a>
+          <button type="button" className={secondary} onClick={closeWelcome}>Later</button>
+        </div>
+      </Card>
+    );
+  }
 
   return (
     <Card role="status">
@@ -89,6 +118,7 @@ export default function SiteNews({ reload = () => window.location.reload() }: { 
           className={primary}
           onClick={() => {
             captureNews("update_notice_refreshed");
+            if (changes.length) markNewsSeen(changes[0].id);
             reload();
           }}
         >

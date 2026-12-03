@@ -4,11 +4,23 @@
 COMPOSE := docker compose -f infra/docker-compose.yml
 
 .DEFAULT_GOAL := help
-.PHONY: help up up-d down build clean logs ps test lint
+.PHONY: help open open-repo open-web open-posthog up up-d down build clean logs ps test lint
 
 help:  ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 	  | awk 'BEGIN{FS=":.*?## "}{printf "  \033[1m%-10s\033[0m %s\n", $$1, $$2}'
+
+open:  ## Open the repository, live sites, and PostHog
+	pnpm open
+
+open-repo:  ## Open the GitHub repository
+	pnpm open:repo
+
+open-web:  ## Open the live app
+	pnpm open:web
+
+open-posthog:  ## Open PostHog
+	pnpm open:posthog
 
 up:  ## Build and run the web app and the API in the foreground, Ctrl+C stops
 	$(COMPOSE) up --build
