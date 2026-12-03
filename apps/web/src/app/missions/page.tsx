@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import GamePageNav from "@/components/GamePageNav";
-import NewSticker from "@/components/NewSticker";
 import SiteFooter from "@/components/SiteFooter";
 import { missions } from "@/lib/missions";
 
@@ -17,11 +16,11 @@ export default function MissionsPage() {
     <GamePageNav />
     <main id="top" className="mx-auto w-full max-w-6xl flex-1 px-4 py-5 sm:px-6 sm:py-8">
       <h1 className="text-3xl font-black leading-tight text-white sm:text-5xl">Missions</h1>
+      <p className="mt-3 max-w-2xl text-lg text-white/80">Watch the furball parade, then join the crew in designing a lunar mission. Pick your next adventure.</p>
       <ol className="mt-6 grid gap-6 md:grid-cols-2">
         {missions.map((m) => (
           <li key={m.id} className="relative">
             <Link href={m.href} className="group flex h-full flex-col rounded-3xl border border-white/15 bg-white/5 hover:border-amber hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber">
-            {m.isNew && <NewSticker className="!absolute -right-1 -top-10 z-10" />}
             <div className="relative aspect-video overflow-hidden rounded-t-3xl">
               <Image src={m.image.src} alt={m.image.alt} fill sizes="(max-width: 768px) 100vw, 560px" className="object-cover" />
             </div>

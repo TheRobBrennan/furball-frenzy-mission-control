@@ -17,6 +17,11 @@
       "screenshots": ["whats-new-desktop", "whats-new-mobile"]
     },
     {
+      "name": "missions",
+      "paths": ["apps/web/src/app/missions/**", "apps/web/src/lib/missions.ts"],
+      "screenshots": ["missions-desktop", "missions-mobile"]
+    },
+    {
       "name": "global-layout",
       "paths": ["apps/web/src/app/layout.tsx", "apps/web/src/app/globals.css"],
       "screenshots": ["home-desktop", "home-mobile", "privacy-desktop", "privacy-mobile", "whats-new-desktop", "whats-new-mobile"]
@@ -29,6 +34,8 @@
     { "name": "privacy-mobile", "path": "/privacy", "viewport": { "width": 375, "height": 812 }, "waitFor": "main" },
     { "name": "whats-new-desktop", "path": "/whats-new", "viewport": { "width": 1280, "height": 900 }, "waitFor": "main" },
     { "name": "whats-new-mobile", "path": "/whats-new", "viewport": { "width": 375, "height": 812 }, "waitFor": "main" },
+    { "name": "missions-desktop", "path": "/missions", "viewport": { "width": 1280, "height": 900 }, "waitFor": "main" },
+    { "name": "missions-mobile", "path": "/missions", "viewport": { "width": 375, "height": 812 }, "waitFor": "main" },
     { "name": "home-desktop", "path": "/", "viewport": { "width": 1280, "height": 900 }, "waitFor": "h1" },
     { "name": "home-mobile", "path": "/", "viewport": { "width": 375, "height": 812 }, "waitFor": "h1" }
   ]
