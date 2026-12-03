@@ -24,11 +24,14 @@ function Card({ children, ...props }: React.ComponentProps<"div">) {
 function Changes({ changes }: { changes: Release[] }) {
   if (!changes.length) return null;
   return (
-    <ul className="mt-1 text-sm">
+    <ul className="mt-2 space-y-2 text-left text-sm">
       {changes.slice(0, SHOWN).map((change) => (
-        <li key={change.id}>&bull; {change.title}</li>
+        <li key={change.id}>
+          <span className="font-bold">{change.title}</span>
+          <span className="mt-0.5 block text-xs leading-relaxed text-white/75">{change.detail}</span>
+        </li>
       ))}
-      {changes.length > SHOWN && <li>and {changes.length - SHOWN} more</li>}
+      {changes.length > SHOWN && <li className="text-xs text-white/65">and {changes.length - SHOWN} more</li>}
     </ul>
   );
 }
@@ -95,8 +98,9 @@ export default function SiteNews({ reload = () => window.location.reload() }: { 
     };
     return (
       <Card role="status" aria-label="Welcome back">
-        <p className="font-bold">Welcome back! New since you last saw the news:</p>
+        <p className="font-bold">Cześć, friend! We’ve been busy since your last visit:</p>
         <Changes changes={missed} />
+        <p className="mt-2 text-xs text-white/65">Love, the Polish elephants 🐘🐘</p>
         <div className="mt-3 flex items-center justify-center gap-2">
           <a href="/whats-new" onClick={closeWelcome} className={primary}>See what&apos;s new</a>
           <button type="button" className={secondary} onClick={closeWelcome}>Later</button>

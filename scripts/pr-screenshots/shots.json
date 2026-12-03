@@ -43,8 +43,10 @@
     }
   ],
   "screens": [
-    { "name": "welcome-back-desktop", "path": "/missions", "viewport": { "width": 1280, "height": 320 }, "waitFor": "text=Welcome back! New since you last saw the news:", "beforeWaitFor": "body", "localStorage": { "furball-news-seen": "2026-11-30-version-notice" } },
-    { "name": "welcome-back-mobile", "path": "/missions", "viewport": { "width": 375, "height": 300 }, "waitFor": "text=Welcome back! New since you last saw the news:", "beforeWaitFor": "body", "localStorage": { "furball-news-seen": "2026-11-30-version-notice" } },
+    { "name": "welcome-back-320", "path": "/missions", "viewport": { "width": 320, "height": 640 }, "waitFor": "text=Cześć, friend! We’ve been busy since your last visit:", "beforeWaitFor": "body", "localStorage": { "furball-news-seen": "2026-11-30-version-notice" } },
+    { "name": "welcome-back-desktop", "path": "/missions", "viewport": { "width": 1280, "height": 480 }, "waitFor": "text=Cześć, friend! We’ve been busy since your last visit:", "beforeWaitFor": "body", "localStorage": { "furball-news-seen": "2026-11-30-version-notice" } },
+    { "name": "welcome-back-mobile", "path": "/missions", "viewport": { "width": 375, "height": 540 }, "waitFor": "text=Cześć, friend! We’ve been busy since your last visit:", "beforeWaitFor": "body", "localStorage": { "furball-news-seen": "2026-11-30-version-notice" } },
+    { "name": "welcome-back-tablet", "path": "/missions", "viewport": { "width": 768, "height": 480 }, "waitFor": "text=Cześć, friend! We’ve been busy since your last visit:", "beforeWaitFor": "body", "localStorage": { "furball-news-seen": "2026-11-30-version-notice" } },
     { "name": "privacy-desktop", "path": "/privacy", "viewport": { "width": 1280, "height": 900 }, "waitFor": "main" },
     { "name": "privacy-mobile", "path": "/privacy", "viewport": { "width": 375, "height": 812 }, "waitFor": "main" },
     { "name": "whats-new-desktop", "path": "/whats-new", "viewport": { "width": 1280, "height": 900 }, "waitFor": "main" },
