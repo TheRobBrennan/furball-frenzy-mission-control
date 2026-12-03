@@ -2,7 +2,8 @@
 // stacked on the other, driving together, the Bunny system, safety and silliness first. The rover
 // is the toy lunar buggy the real one is built from, seen head on: big knobbly tires, a gold axle,
 // a grey tool box up front, twin lights on each side, and a little display. The coordinates follow
-// the photo, no logos, no brand artwork.
+// the photo. The official ESA deep-space logotype is on the hood; a forward-facing panel carries
+// enlarged Polish and U.S. flags.
 const OUTLINE = "#0a0f1c";
 const SW = 9;
 
@@ -11,7 +12,7 @@ export default function LunarRover({ className = "h-auto w-full" }: { className?
     <svg
       viewBox="40 40 920 2040"
       role="img"
-      aria-label="The elephants' lunar rover seen from the front, with both Polish elephants stacked on top of each other, driving"
+      aria-label="The elephants' lunar rover with both Polish elephants stacked on top of each other, driving; official ESA mark on the hood and enlarged Polish and U.S. flags on the forward-facing panel"
       className={className}
     >
       <defs>
@@ -65,9 +66,29 @@ export default function LunarRover({ className = "h-auto w-full" }: { className?
         <path d="M 262,1806 V1878 M 296,1804 V1880" stroke="#b5832a" strokeWidth="6" />
         <path d="M 335,1738 L 800,1732 L 790,1796 L 350,1804 Z" fill="#6c7686" stroke={OUTLINE} strokeWidth={SW} strokeLinejoin="round" />
         <path d="M 268,1604 L 342,1526 L 692,1518 Q 770,1560 848,1624 L 838,1736 L 330,1744 Z" fill="url(#rover-lid)" stroke={OUTLINE} strokeWidth={SW} strokeLinejoin="round" />
-        <path d="M 384,1620 L 824,1612 L 802,1722 L 346,1732 Z" fill="#cdd4de" stroke="#6c7686" strokeWidth="6" strokeLinejoin="round" />
-        <path d="M 462,1552 H620 M 458,1574 H620 M 454,1596 H618" stroke="#5d6676" strokeWidth="8" strokeLinecap="round" />
-        <circle cx="528" cy="1532" r="9" fill="#5d6676" />
+        <path d="M 384,1642 L 824,1634 L 802,1722 L 346,1732 Z" fill="#cdd4de" stroke="#6c7686" strokeWidth="6" strokeLinejoin="round" />
+
+        {/* Official ESA deep-space logotype, enlarged and centered on the hood like the reference rover. */}
+        <image href="/images/esa-logo.svg" x="356" y="1520" width="320" height="116" preserveAspectRatio="xMidYMid meet" />
+        <path d="M 350,1638 L 840,1630" fill="none" stroke="#626d7c" strokeWidth="7" strokeLinecap="round" />
+
+        {/* The forward-facing panel gives the Polish and U.S. flags equal, readable space. */}
+        <g transform="translate(390 1642)" stroke="#293244" strokeWidth="4" strokeLinejoin="round">
+          <g>
+            <rect width="176" height="88" fill="#fff" />
+            <rect y="44" width="176" height="44" fill="#dc143c" />
+          </g>
+          <g transform="translate(220 0)">
+            <rect width="176" height="88" fill="#fff" />
+            <path d="M 0,6 H176 M 0,18 H176 M 0,30 H176 M 0,42 H176 M 0,54 H176 M 0,66 H176 M 0,78 H176" stroke="#b22234" strokeWidth="8" />
+            <path d="M 0,0 H78 V48 H0 Z" fill="#3c3b6e" />
+            <g fill="#fff" stroke="none">
+              <circle cx="13" cy="11" r="2.5" /><circle cx="39" cy="11" r="2.5" /><circle cx="65" cy="11" r="2.5" />
+              <circle cx="26" cy="24" r="2.5" /><circle cx="52" cy="24" r="2.5" />
+              <circle cx="13" cy="37" r="2.5" /><circle cx="39" cy="37" r="2.5" /><circle cx="65" cy="37" r="2.5" />
+            </g>
+          </g>
+        </g>
 
         <rect x="176" y="1398" width="42" height="112" rx="12" fill="#6c7686" stroke={OUTLINE} strokeWidth="7" />
         <rect x="788" y="1380" width="42" height="130" rx="12" fill="#6c7686" stroke={OUTLINE} strokeWidth="7" />

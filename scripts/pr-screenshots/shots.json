@@ -30,6 +30,11 @@
       "name": "global-layout",
       "paths": ["apps/web/src/app/layout.tsx", "apps/web/src/app/globals.css"],
       "screenshots": ["home-desktop", "home-mobile", "privacy-desktop", "privacy-mobile", "whats-new-desktop", "whats-new-mobile"]
+    },
+    {
+      "name": "home-rover-feature",
+      "paths": ["apps/web/src/app/page.tsx", "apps/web/src/components/ElephantRoverFeature.tsx", "apps/web/src/components/fleet/LunarRover.tsx", "apps/web/src/app/globals.css"],
+      "screenshots": ["home-desktop", "home-768", "home-mobile", "home-320", "home-details-desktop"]
     }
   ],
   "screens": [
@@ -42,6 +47,9 @@
     { "name": "missions-desktop", "path": "/missions", "viewport": { "width": 1280, "height": 900 }, "waitFor": "main" },
     { "name": "missions-mobile", "path": "/missions", "viewport": { "width": 375, "height": 812 }, "waitFor": "main" },
     { "name": "home-desktop", "path": "/", "viewport": { "width": 1280, "height": 900 }, "waitFor": "h1" },
-    { "name": "home-mobile", "path": "/", "viewport": { "width": 375, "height": 812 }, "waitFor": "h1" }
+    { "name": "home-details-desktop", "path": "/", "viewport": { "width": 1280, "height": 900 }, "waitFor": "h1", "delayMs": 13000, "sessionStorage": { "ff-promo-seen": "1" } },
+    { "name": "home-768", "path": "/", "viewport": { "width": 768, "height": 900 }, "waitFor": "h1" },
+    { "name": "home-mobile", "path": "/", "viewport": { "width": 375, "height": 812 }, "waitFor": "h1" },
+    { "name": "home-320", "path": "/", "viewport": { "width": 320, "height": 812 }, "waitFor": "h1" }
   ]
 }

@@ -6,6 +6,9 @@ COMPOSE := docker compose -f infra/docker-compose.yml
 .DEFAULT_GOAL := help
 .PHONY: help open open-repo open-web open-posthog up up-d down build clean logs ps test lint
 
+TEST_WEB_PORT ?= 3100
+TEST_API_PORT ?= 8100
+
 help:  ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 	  | awk 'BEGIN{FS=":.*?## "}{printf "  \033[1m%-10s\033[0m %s\n", $$1, $$2}'
@@ -44,9 +47,10 @@ logs:  ## Tail logs from all running services
 ps:  ## Show running services
 	$(COMPOSE) ps
 
-test:  ## API tests (native uv) and the web unit tests, lint, and build
-	cd apps/api && uv run pytest -q
-	cd apps/web && pnpm test && pnpm lint && pnpm build
+test:  ## Run API and web tests, lint, build, and Playwright in Docker
+	$(COMPOSE) --profile test run --rm api-test
+	WEB_PORT=$(TEST_WEB_PORT) API_PORT=$(TEST_API_PORT) $(COMPOSE) up -d --build
+	$(COMPOSE) --profile test run --rm web-test
 
 lint:  ## Ruff for the API, ESLint for the web app
 	cd apps/api && uv run ruff check .

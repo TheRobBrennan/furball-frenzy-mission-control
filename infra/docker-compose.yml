@@ -53,6 +53,7 @@ services:
       target: deps
     volumes:
       - ../apps/web:/app
+      - ../scripts:/scripts:ro
       - /app/node_modules
       - /app/.next
-    command: sh -c "pnpm test && pnpm lint"
+    command: sh -c "pnpm test && pnpm lint && pnpm exec playwright install --with-deps chromium && CI=1 E2E_BASE_URL=http://web:3000 pnpm e2e"

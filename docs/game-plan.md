@@ -88,8 +88,9 @@ site survey missions.
 
 **Public renditions:** the vehicles appear in the game as illustrated renditions, Rocky and the Blazer
 in Chevy blue and the convertible in dark blue, drawn as SVG so they scale on a phone. Only the
-renditions are published, never photos of the real vehicles: no plates, badges, backgrounds, or
-location metadata.
+renditions are published, never photos of the real vehicles. The lunar rover uses the official ESA
+deep-space logotype on its hood, with enlarged Polish and U.S. flags on a separate forward-facing
+panel. No vehicle plates or location metadata are published.
 
 ### Tone and the classified files
 

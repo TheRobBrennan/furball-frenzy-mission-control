@@ -11,6 +11,24 @@ test("the home page invites visitors to the parade", async ({ page }) => {
   await expect(page.getByTestId("parade-start")).toBeVisible();
 });
 
+test("the home page features the Polish elephants driving their rover without the new sticker", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("ff-promo-seen", "1"));
+  await page.goto("/");
+  const feature = page.locator("#elephant-rover-feature");
+  await feature.scrollIntoViewIfNeeded();
+  await expect(feature).toBeVisible();
+  await expect(feature).toBeInViewport();
+  await expect(feature.getByTestId("lively-earth")).toBeAttached();
+  await expect(feature.getByRole("img", { name: /official ESA mark on the hood and enlarged Polish and U\.S\. flags/ })).toBeVisible();
+  await expect(feature.locator('image[href="/images/esa-logo.svg"]')).toHaveAttribute("width", "320");
+  await expect(feature.locator('svg g[transform="translate(390 1642)"] > g')).toHaveCount(2);
+  await expect(feature.getByTestId("new-sticker")).toHaveCount(0);
+  for (const width of [320, 375, 768, 1280]) {
+    await page.setViewportSize({ width, height: 812 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `horizontal overflow at ${width}px`).toBeLessThanOrEqual(width);
+  }
+});
+
 test("What's new matches Mission Control and keeps the return path obvious", async ({ page }) => {
   await page.goto("/whats-new");
   await expect(page.getByRole("heading", { name: "What's new" })).toBeVisible();
