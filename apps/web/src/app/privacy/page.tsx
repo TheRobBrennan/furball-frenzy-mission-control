@@ -19,6 +19,7 @@ export default function PrivacyPage() {
       <h2>What stays on your device</h2>
       <p>The site remembers a few choices in your browser, these choices stay on your device:</p>
       <ul>
+        <li>Which release you last saw, so Mission Control can show you what is new when you return.</li>
         <li>The story speed and whether sound is on.</li>
         <li>Whether you have already cleared the elephants from the case, so it does not ask again in the same visit.</li>
       </ul>

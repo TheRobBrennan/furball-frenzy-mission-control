@@ -1,4 +1,5 @@
 [
+  { "id": "2026-12-02-last-seen-release-news", "date": "2026-12-02", "title": "Catch up on what is new", "detail": "Mission Control remembers the last release you saw in this browser and can show you what changed when you return." },
   { "id": "2026-11-30-version-notice", "date": "2026-11-30", "title": "News from Mission Control", "detail": "The site now says when a new version is available and what is in it." },
   { "id": "2026-11-27-new-crew", "date": "2026-11-27", "title": "New crew members", "detail": "Mister Bunny, Blitz, and Cool Bird joined, and the whole crew is listed in Meet the crew." },
   { "id": "2026-11-27-missions-tab", "date": "2026-11-27", "title": "All missions in one place", "detail": "Missions have their own page, with clickable cards and a way back." },

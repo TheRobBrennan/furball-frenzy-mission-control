@@ -1,0 +1,90 @@
+name: PR Screenshots
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+    branches: [main]
+    paths:
+      - "apps/web/src/**"
+      - "apps/web/next.config.*"
+      - "apps/web/package.json"
+      - "apps/web/pnpm-lock.yaml"
+      - "apps/web/e2e/screenshots.spec.ts"
+      - "scripts/pr-screenshots/**"
+      - ".github/workflows/pr-screenshots.yml"
+
+concurrency:
+  group: pr-screenshots-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  screenshots:
+    name: Before and after screenshots
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !contains(github.event.pull_request.labels.*.name, 'no-visual-change')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.11.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: apps/web/pnpm-lock.yaml
+      - name: Install browser and system libraries
+        working-directory: apps/web
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+      - name: Capture mapped screens from base and head
+        run: |
+          ./scripts/pr-screenshots/run.sh \
+            --base "origin/${{ github.base_ref }}" \
+            --head "$HEAD_SHA" \
+            --out screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pr-screenshots
+          path: screenshots/*.png
+          if-no-files-found: ignore
+      - name: Publish screenshots and update the PR description
+        if: hashFiles('screenshots/*.png') != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          SHOT_SHA="${HEAD_SHA::7}" ./scripts/pr-screenshots/publish.sh "$PR_NUMBER" screenshots > table.md
+          {
+            echo '<!-- pr-screenshots:start -->'
+            echo '## Screenshots, before and after'
+            echo
+            echo "Built from `${{ github.base_ref }}` and `${HEAD_SHA::7}`; automatically refreshed on each push."
+            echo 'Only screens mapped to files changed by this PR are included. Mappings are in `scripts/pr-screenshots/shots.json`.'
+            echo
+            cat table.md
+            echo '<!-- pr-screenshots:end -->'
+          } > block.md
+          gh api "repos/${{ github.repository }}/pulls/$PR_NUMBER" --jq '.body // ""' > body.md
+          python3 - <<'PY'
+          import re
+          body = open('body.md').read()
+          block = open('block.md').read().rstrip('\n')
+          pattern = re.compile(r'<!-- pr-screenshots:start -->.*?<!-- pr-screenshots:end -->', re.S)
+          body = pattern.sub(lambda _: block, body) if pattern.search(body) else body.rstrip('\n') + '\n\n' + block + '\n'
+          open('body.md', 'w').write(body)
+          PY
+          gh api -X PATCH "repos/${{ github.repository }}/pulls/$PR_NUMBER" -F body=@body.md >/dev/null

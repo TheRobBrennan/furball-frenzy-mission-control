@@ -1,0 +1,35 @@
+{
+  "comment": "Map changed files to only the affected screenshots. The most specific path matches win.",
+  "shots": [
+    {
+      "name": "welcome-back",
+      "paths": ["apps/web/src/components/SiteNews.tsx", "apps/web/src/lib/releases.ts", "apps/web/src/lib/releases.json"],
+      "screenshots": ["welcome-back-desktop", "welcome-back-mobile"]
+    },
+    {
+      "name": "privacy",
+      "paths": ["apps/web/src/app/privacy/page.tsx"],
+      "screenshots": ["privacy-desktop", "privacy-mobile"]
+    },
+    {
+      "name": "whats-new",
+      "paths": ["apps/web/src/app/whats-new/page.tsx", "apps/web/src/lib/MarkNewsSeen.tsx"],
+      "screenshots": ["whats-new-desktop", "whats-new-mobile"]
+    },
+    {
+      "name": "global-layout",
+      "paths": ["apps/web/src/app/layout.tsx", "apps/web/src/app/globals.css"],
+      "screenshots": ["home-desktop", "home-mobile", "privacy-desktop", "privacy-mobile", "whats-new-desktop", "whats-new-mobile"]
+    }
+  ],
+  "screens": [
+    { "name": "welcome-back-desktop", "path": "/missions", "viewport": { "width": 1280, "height": 320 }, "waitFor": "text=Welcome back! New since you last saw the news:", "beforeWaitFor": "body", "localStorage": { "furball-news-seen": "2026-11-30-version-notice" } },
+    { "name": "welcome-back-mobile", "path": "/missions", "viewport": { "width": 375, "height": 300 }, "waitFor": "text=Welcome back! New since you last saw the news:", "beforeWaitFor": "body", "localStorage": { "furball-news-seen": "2026-11-30-version-notice" } },
+    { "name": "privacy-desktop", "path": "/privacy", "viewport": { "width": 1280, "height": 900 }, "waitFor": "main" },
+    { "name": "privacy-mobile", "path": "/privacy", "viewport": { "width": 375, "height": 812 }, "waitFor": "main" },
+    { "name": "whats-new-desktop", "path": "/whats-new", "viewport": { "width": 1280, "height": 900 }, "waitFor": "main" },
+    { "name": "whats-new-mobile", "path": "/whats-new", "viewport": { "width": 375, "height": 812 }, "waitFor": "main" },
+    { "name": "home-desktop", "path": "/", "viewport": { "width": 1280, "height": 900 }, "waitFor": "h1" },
+    { "name": "home-mobile", "path": "/", "viewport": { "width": 375, "height": 812 }, "waitFor": "h1" }
+  ]
+}
