@@ -2,7 +2,7 @@
 // stacked on the other, driving together, the Bunny system, safety and silliness first. The rover
 // is the toy lunar buggy the real one is built from, seen head on: big knobbly tires, a gold axle,
 // a grey tool box up front, twin lights on each side, and a little display. The coordinates follow
-// the photo, no logos, no brand artwork.
+// the photo. The ESA mark is redrawn from Rob's reference photo; the ASP badge and flag panel are custom.
 const OUTLINE = "#0a0f1c";
 const SW = 9;
 
@@ -11,7 +11,7 @@ export default function LunarRover({ className = "h-auto w-full" }: { className?
     <svg
       viewBox="40 40 920 2040"
       role="img"
-      aria-label="The elephants' lunar rover seen from the front, with both Polish elephants stacked on top of each other, driving"
+      aria-label="The elephants' lunar rover with both Polish elephants stacked on top of each other, driving; ESA mark on the hood and Polish flag, ASP badge, and U.S. flag on the forward-facing panel"
       className={className}
     >
       <defs>
@@ -66,8 +66,36 @@ export default function LunarRover({ className = "h-auto w-full" }: { className?
         <path d="M 335,1738 L 800,1732 L 790,1796 L 350,1804 Z" fill="#6c7686" stroke={OUTLINE} strokeWidth={SW} strokeLinejoin="round" />
         <path d="M 268,1604 L 342,1526 L 692,1518 Q 770,1560 848,1624 L 838,1736 L 330,1744 Z" fill="url(#rover-lid)" stroke={OUTLINE} strokeWidth={SW} strokeLinejoin="round" />
         <path d="M 384,1620 L 824,1612 L 802,1722 L 346,1732 Z" fill="#cdd4de" stroke="#6c7686" strokeWidth="6" strokeLinejoin="round" />
-        <path d="M 462,1552 H620 M 458,1574 H620 M 454,1596 H618" stroke="#5d6676" strokeWidth="8" strokeLinecap="round" />
-        <circle cx="528" cy="1532" r="9" fill="#5d6676" />
+
+        {/* ESA sticker on the hood, modeled on the rover in Rob's reference photo. */}
+        <g transform="translate(389 1526) skewY(-1)">
+          <rect width="272" height="68" rx="9" fill="#edf1f4" stroke="#7c8793" strokeWidth="5" />
+          <circle cx="38" cy="34" r="27" fill="#174b8b" />
+          <path d="M 19,38 Q 34,16 59,31 Q 43,27 34,47 Q 49,36 60,41" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" />
+          <text x="82" y="51" fill="#174b8b" fontFamily="Arial, sans-serif" fontSize="55" fontWeight="700" letterSpacing="-2">esa</text>
+        </g>
+
+        {/* The forward-facing panel carries the Polish flag, ASP badge, and U.S. flag. */}
+        <g transform="translate(406 1638)" stroke="#293244" strokeWidth="4" strokeLinejoin="round">
+          <g>
+            <rect width="96" height="64" fill="#fff" />
+            <rect y="32" width="96" height="32" fill="#dc143c" />
+          </g>
+          <g transform="translate(110 0)">
+            <rect width="148" height="64" rx="10" fill="#d5a53a" />
+            <path d="M 22,32 34,8 46,32 34,56Z" fill="#fff1bd" stroke="none" />
+            <text x="94" y="43" textAnchor="middle" fill="#182138" stroke="none" fontFamily="Arial, sans-serif" fontSize="30" fontWeight="900">ASP</text>
+          </g>
+          <g transform="translate(274 0)">
+            <rect width="96" height="64" fill="#fff" />
+            <path d="M 0,7 H96 M 0,21 H96 M 0,35 H96 M 0,49 H96 M 0,63 H96" stroke="#b22234" strokeWidth="8" />
+            <path d="M 0,0 H42 V35 H0 Z" fill="#3c3b6e" />
+            <circle cx="12" cy="10" r="2.5" fill="#fff" stroke="none" />
+            <circle cx="26" cy="10" r="2.5" fill="#fff" stroke="none" />
+            <circle cx="12" cy="25" r="2.5" fill="#fff" stroke="none" />
+            <circle cx="26" cy="25" r="2.5" fill="#fff" stroke="none" />
+          </g>
+        </g>
 
         <rect x="176" y="1398" width="42" height="112" rx="12" fill="#6c7686" stroke={OUTLINE} strokeWidth="7" />
         <rect x="788" y="1380" width="42" height="130" rx="12" fill="#6c7686" stroke={OUTLINE} strokeWidth="7" />

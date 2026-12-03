@@ -496,6 +496,38 @@ body {
   transform: rotate(-12deg);
 }
 
+/* The Polish elephants' rover cruises gently across the lunar plain on the home page. */
+.elephant-rover-drive {
+  transform-origin: center center;
+  animation: elephant-rover-tour 18s ease-in-out infinite;
+}
+.elephant-rover-bounce {
+  animation: idle-bob 0.55s ease-in-out infinite;
+}
+.elephant-rover-dust {
+  animation: elephant-rover-dust 2.8s ease-out infinite;
+}
+.elephant-rover-dust-late {
+  animation-delay: 1.2s;
+}
+@keyframes elephant-rover-tour {
+  0%, 42%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
+  48%, 56% { transform: translateX(-50%) translateY(3.5rem) scale(1.6); }
+  63% { transform: translateX(-50%) translateY(0) scale(1); }
+  70%, 79% { transform: translateX(-50%) translateY(-10rem) scale(1.6); }
+  86% { transform: translateX(-50%) translateY(0) scale(1); }
+}
+@keyframes elephant-rover-dust {
+  0%, 100% { opacity: 0; transform: translate(0, 0) scale(.55); }
+  35% { opacity: .6; }
+  70% { opacity: 0; transform: translate(-1rem, -.7rem) scale(1.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .elephant-rover-drive,
+  .elephant-rover-bounce,
+  .elephant-rover-dust { animation: none; }
+}
+
 /* The fleet: wheels turn and the body bobs when a vehicle is hovered or pressed. */
 @keyframes wheel-spin {
   to {

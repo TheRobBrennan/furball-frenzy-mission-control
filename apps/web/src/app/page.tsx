@@ -13,6 +13,7 @@ import TrailerButton from "@/components/TrailerButton";
 import MissionStatus from "@/components/MissionStatus";
 import ParadeInvite from "@/components/parade/ParadeInvite";
 import SiteFooter from "@/components/SiteFooter";
+import ElephantRoverFeature from "@/components/ElephantRoverFeature";
 
 const photos = [
   {
@@ -132,6 +133,12 @@ export default function Home() {
         </div>
       </section>
 
+      <StarDivider />
+
+      <ElephantRoverFeature />
+
+      <StarDivider />
+
       <div className="binder">
         <div className="binder-inner">
       <StarDivider />
@@ -145,8 +152,6 @@ export default function Home() {
           <span className="font-bold text-amber">Their lifelong dream!</span>
         </blockquote>
       </Reveal>
-
-      <StarDivider />
 
       <Reveal as="section" id="classified" aria-label="Classified files" className="mx-auto max-w-3xl scroll-mt-20 px-6 py-14 text-left sm:py-20 sm:text-center">
         <SectionHeading eyebrow="Clearance required" title="Classified, by the elephants">
