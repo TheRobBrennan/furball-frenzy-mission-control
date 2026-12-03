@@ -59,7 +59,7 @@ Written Sunday 2026-11-15. The first playable slice is one mission, launch to de
 
 - [x] **Remove the “NEW” callout from the special treat/parade invitation**, while keeping the treat itself available (shipped 2026-12-03 in PR #190).
 - [x] **Bring Furball Frenzy's “What's New” experience in line with the Core Apps pattern**, comparing the current page and adding any missing release-discovery functionality (shipped 2026-12-03 in PR #190).
-- [ ] **Use an image of the elephant rover feature for social sharing previews** (fast-follow, added 2026-12-03).
+- [x] **Use an image of the elephant rover feature for social sharing previews** (shipped in PR #193, deployed as v0.50.0 on 2026-12-03).
 - [ ] **An immersive launch and mission experience**, compelling and a must-watch, building on the countdown and liftoff sequence
 - [ ] **Sub-tabs on the sections** for things like the fleet and the crew, as the main navigation
 
