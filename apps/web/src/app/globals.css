@@ -512,9 +512,9 @@ body {
 }
 @keyframes elephant-rover-tour {
   0%, 42%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
-  48%, 56% { transform: translateX(-50%) translateY(3.5rem) scale(1.6); }
+  48%, 56% { transform: translateX(-50%) translateY(7rem) scale(2.3); }
   63% { transform: translateX(-50%) translateY(0) scale(1); }
-  70%, 79% { transform: translateX(-50%) translateY(-10rem) scale(1.6); }
+  70%, 79% { transform: translateX(-50%) translateY(-18rem) scale(2.3); }
   86% { transform: translateX(-50%) translateY(0) scale(1); }
 }
 @keyframes elephant-rover-dust {

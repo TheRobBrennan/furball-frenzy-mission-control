@@ -68,32 +68,32 @@ export default function LunarRover({ className = "h-auto w-full" }: { className?
         <path d="M 384,1620 L 824,1612 L 802,1722 L 346,1732 Z" fill="#cdd4de" stroke="#6c7686" strokeWidth="6" strokeLinejoin="round" />
 
         {/* ESA sticker on the hood, modeled on the rover in Rob's reference photo. */}
-        <g transform="translate(389 1526) skewY(-1)">
-          <rect width="272" height="68" rx="9" fill="#edf1f4" stroke="#7c8793" strokeWidth="5" />
-          <circle cx="38" cy="34" r="27" fill="#174b8b" />
-          <path d="M 19,38 Q 34,16 59,31 Q 43,27 34,47 Q 49,36 60,41" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" />
-          <text x="82" y="51" fill="#174b8b" fontFamily="Arial, sans-serif" fontSize="55" fontWeight="700" letterSpacing="-2">esa</text>
+        <g transform="translate(380 1522) skewY(-1)">
+          <rect width="340" height="80" rx="10" fill="#edf1f4" stroke="#7c8793" strokeWidth="5" />
+          <circle cx="42" cy="40" r="32" fill="#174b8b" />
+          <path d="M 20,45 Q 37,18 64,36 Q 47,31 36,54 Q 53,41 67,47" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
+          <text x="88" y="59" fill="#174b8b" fontFamily="Arial, sans-serif" fontSize="64" fontWeight="700" letterSpacing="-2">esa</text>
         </g>
 
         {/* The forward-facing panel carries the Polish flag, ASP badge, and U.S. flag. */}
-        <g transform="translate(406 1638)" stroke="#293244" strokeWidth="4" strokeLinejoin="round">
+        <g transform="translate(380 1628)" stroke="#293244" strokeWidth="4" strokeLinejoin="round">
           <g>
-            <rect width="96" height="64" fill="#fff" />
-            <rect y="32" width="96" height="32" fill="#dc143c" />
+            <rect width="108" height="80" fill="#fff" />
+            <rect y="40" width="108" height="40" fill="#dc143c" />
           </g>
-          <g transform="translate(110 0)">
-            <rect width="148" height="64" rx="10" fill="#d5a53a" />
-            <path d="M 22,32 34,8 46,32 34,56Z" fill="#fff1bd" stroke="none" />
-            <text x="94" y="43" textAnchor="middle" fill="#182138" stroke="none" fontFamily="Arial, sans-serif" fontSize="30" fontWeight="900">ASP</text>
+          <g transform="translate(120 0)">
+            <rect width="166" height="80" rx="10" fill="#d5a53a" />
+            <path d="M 24,40 38,9 52,40 38,71Z" fill="#fff1bd" stroke="none" />
+            <text x="108" y="53" textAnchor="middle" fill="#182138" stroke="none" fontFamily="Arial, sans-serif" fontSize="36" fontWeight="900">ASP</text>
           </g>
-          <g transform="translate(274 0)">
-            <rect width="96" height="64" fill="#fff" />
-            <path d="M 0,7 H96 M 0,21 H96 M 0,35 H96 M 0,49 H96 M 0,63 H96" stroke="#b22234" strokeWidth="8" />
-            <path d="M 0,0 H42 V35 H0 Z" fill="#3c3b6e" />
-            <circle cx="12" cy="10" r="2.5" fill="#fff" stroke="none" />
-            <circle cx="26" cy="10" r="2.5" fill="#fff" stroke="none" />
-            <circle cx="12" cy="25" r="2.5" fill="#fff" stroke="none" />
-            <circle cx="26" cy="25" r="2.5" fill="#fff" stroke="none" />
+          <g transform="translate(302 0)">
+            <rect width="108" height="80" fill="#fff" />
+            <path d="M 0,9 H108 M 0,27 H108 M 0,45 H108 M 0,63 H108" stroke="#b22234" strokeWidth="10" />
+            <path d="M 0,0 H48 V43 H0 Z" fill="#3c3b6e" />
+            <circle cx="14" cy="12" r="3" fill="#fff" stroke="none" />
+            <circle cx="31" cy="12" r="3" fill="#fff" stroke="none" />
+            <circle cx="14" cy="31" r="3" fill="#fff" stroke="none" />
+            <circle cx="31" cy="31" r="3" fill="#fff" stroke="none" />
           </g>
         </g>
 
