@@ -27,9 +27,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://furball-frenzy.sploosh.ai"),
   title: "Furball Frenzy: Mission Control",
   description:
     "A space mission design game starring the Polish elephants and their furball crew, built for the 2026 NASA Space Apps Challenge.",
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
