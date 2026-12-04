@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import GamePageNav from "@/components/GamePageNav";
-import SiteFooter from "@/components/SiteFooter";
 import ParadeShow from "@/components/parade/ParadeShow";
 
 export const metadata: Metadata = {
@@ -11,8 +9,6 @@ export const metadata: Metadata = {
 
 export default function ParadePage() {
   return (
-    <>
-    <GamePageNav />
     <main id="top" className="mx-auto w-full max-w-6xl flex-1 px-4 py-5 sm:px-6 sm:py-8">
       <Breadcrumbs current="Thanksgiving 2026 Parade" />
       <header className="max-w-3xl">
@@ -24,7 +20,5 @@ export default function ParadePage() {
         <ParadeShow />
       </div>
     </main>
-      <SiteFooter />
-    </>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import GamePageNav from "@/components/GamePageNav";
 import MissionBuilder from "@/components/mission/MissionBuilder";
 import StayUpdated from "@/components/StayUpdated";
 
@@ -11,8 +10,6 @@ export const metadata: Metadata = {
 
 export default function MissionPage() {
   return (
-    <>
-    <GamePageNav />
     <main id="top" className="mx-auto w-full max-w-6xl flex-1 px-4 py-5 sm:px-6 sm:py-8">
       <Breadcrumbs current="Design the mission" />
       <header className="max-w-2xl">
@@ -28,6 +25,5 @@ export default function MissionPage() {
       </div>
       <StayUpdated />
     </main>
-    </>
   );
 }

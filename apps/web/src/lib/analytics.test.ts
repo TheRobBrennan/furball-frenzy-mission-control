@@ -48,6 +48,19 @@ describe("page-view capture", () => {
     expect(properties).not.toHaveProperty("title");
   });
 
+  it("creates funnel IDs when randomUUID is unavailable", () => {
+    vi.stubGlobal("crypto", {
+      getRandomValues: (bytes: Uint8Array) => {
+        bytes.fill(1);
+        return bytes;
+      },
+    });
+    const send = setup();
+    missionFunnel("manual")({ event: "mission_builder_viewed" });
+    const { properties } = JSON.parse(send.mock.calls[0][1].body);
+    expect(properties.builder_id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+  });
+
   it("stops sending immediately on opt-out and resumes on opt-in", () => {
     const send = setup();
     setAnalyticsEnabled(false);

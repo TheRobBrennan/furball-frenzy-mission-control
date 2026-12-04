@@ -1,4 +1,3 @@
-import MissionNav from "@/components/MissionNav";
 import Image from "next/image";
 import ClearanceDesk from "@/components/ClearanceDesk";
 import HomeBases from "@/components/fleet/HomeBases";
@@ -12,8 +11,8 @@ import StayUpdated from "@/components/StayUpdated";
 import TrailerButton from "@/components/TrailerButton";
 import MissionStatus from "@/components/MissionStatus";
 import ParadeInvite from "@/components/parade/ParadeInvite";
-import SiteFooter from "@/components/SiteFooter";
 import ElephantRoverFeature from "@/components/ElephantRoverFeature";
+import WelcomeBack from "@/components/WelcomeBack";
 
 const photos = [
   {
@@ -62,8 +61,6 @@ const meeting = [
 
 export default function Home() {
   return (
-    <>
-    <MissionNav />
     <main
       id="top"
       tabIndex={-1}
@@ -75,6 +72,8 @@ export default function Home() {
         className="glow-planet pointer-events-none absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full sm:h-96 sm:w-96"
         aria-hidden="true"
       />
+
+      <WelcomeBack />
 
       <section className="relative mx-auto grid max-w-6xl gap-8 px-6 pb-8 pt-8 lg:grid-cols-2 lg:items-start lg:gap-12 lg:pb-12 lg:pt-16">
         {/* At the top on a phone, so the treat is seen without scrolling. */}
@@ -325,8 +324,6 @@ export default function Home() {
         </div>
       </div>
 
-      <SiteFooter />
     </main>
-    </>
   );
 }

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import GamePageNav from "@/components/GamePageNav";
-import SiteFooter from "@/components/SiteFooter";
 import { missions } from "@/lib/missions";
 
 export const metadata: Metadata = {
@@ -12,8 +10,6 @@ export const metadata: Metadata = {
 
 export default function MissionsPage() {
   return (
-    <>
-    <GamePageNav />
     <main id="top" className="mx-auto w-full max-w-6xl flex-1 px-4 py-5 sm:px-6 sm:py-8">
       <h1 className="text-3xl font-black leading-tight text-white sm:text-5xl">Missions</h1>
       <p className="mt-3 max-w-2xl text-lg text-white/80">Watch the furball parade, then join the crew in designing a lunar mission. Pick your next adventure.</p>
@@ -37,7 +33,5 @@ export default function MissionsPage() {
         ))}
       </ol>
     </main>
-      <SiteFooter />
-    </>
   );
 }

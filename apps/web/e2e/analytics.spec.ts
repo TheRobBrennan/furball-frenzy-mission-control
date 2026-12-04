@@ -22,8 +22,8 @@ test("settings opens the analytics toggle and preserves the browser preference",
   await settings.click();
   await expect(toggle).not.toBeChecked();
   await page.goto("/privacy");
-  await expect(settings).toHaveCount(0);
-  await expect(toggle).toHaveCount(0);
+  await expect(settings).toBeVisible();
+  await expect(toggle).toBeHidden();
 });
 
 test("home exposes settings in the mission navigation", async ({ page }) => {

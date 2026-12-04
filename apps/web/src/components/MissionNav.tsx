@@ -289,7 +289,7 @@ export default function MissionNav() {
       aria-label="Mission menu"
       className="sticky top-0 z-40 border-b border-white/10 bg-space/85 backdrop-blur"
     >
-      <div className="mx-auto flex max-w-6xl items-end gap-2 px-4 pt-2 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-end gap-2 px-4 pt-2 sm:px-6">
         <a
           href="#top"
           onClick={(e) => go(e, "top")}
@@ -305,7 +305,7 @@ export default function MissionNav() {
                 href={`#${t.id}`}
                 onClick={(e) => go(e, t.id)}
                 aria-current={active === t.id ? "location" : undefined}
-                className={`block rounded-t-lg border border-b-0 border-t-4 border-white/10 px-4 py-2 font-mono text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber ${t.color} ${
+                className={`block w-28 whitespace-nowrap rounded-t-lg border border-b-0 border-t-4 border-white/10 px-2 py-2 text-center font-mono text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber ${t.color} ${
                   active === t.id ? "bg-amber text-space" : "bg-white/5 text-white/80 hover:bg-white/10"
                 }`}
               >
@@ -314,8 +314,15 @@ export default function MissionNav() {
             </li>
             {t.id === "top" && (
               <li>
-                <a href="/missions" className="block rounded-t-lg border border-b-0 border-t-4 border-white/10 border-t-amber bg-white/5 px-4 py-2 font-mono text-xs text-white/80 transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber">
+                <a href="/missions" className="block w-28 whitespace-nowrap rounded-t-lg border border-b-0 border-t-4 border-white/10 border-t-amber bg-white/5 px-2 py-2 text-center font-mono text-xs text-white/80 transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber">
                   Missions
+                </a>
+              </li>
+            )}
+            {t.id === "top" && (
+              <li>
+                <a href="/whats-new" className="block w-28 whitespace-nowrap rounded-t-lg border border-b-0 border-t-4 border-white/10 border-t-[#7ddc8a] bg-white/5 px-2 py-2 text-center font-mono text-xs text-white/80 transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber">
+                  What&apos;s new
                 </a>
               </li>
             )}
@@ -335,12 +342,13 @@ export default function MissionNav() {
         </ul>
         <button
           type="button"
+          aria-label="Mission menu"
           aria-expanded={menu}
           aria-controls="mission-menu-sheet"
           onClick={() => setMenu((v) => !v)}
           className="case-pulse mb-1 min-h-10 rounded-lg bg-amber px-3 py-1.5 font-mono text-xs font-semibold text-space lg:hidden"
         >
-          {menu ? "Close" : "Mission menu"}
+          {menu ? "Close" : "Menu"}
         </button>
         <GameSettings />
       </div>
@@ -365,6 +373,13 @@ export default function MissionNav() {
               <li>
                 <a href="/missions" className="block rounded-lg border border-l-4 border-white/10 border-l-amber bg-white/5 px-4 py-3 font-semibold text-white/90">
                   Missions
+                </a>
+              </li>
+            )}
+            {t.id === "top" && (
+              <li>
+                <a href="/whats-new" className="block rounded-lg border border-l-4 border-white/10 border-l-[#7ddc8a] bg-white/5 px-4 py-3 font-semibold text-white/90">
+                  What&apos;s new
                 </a>
               </li>
             )}

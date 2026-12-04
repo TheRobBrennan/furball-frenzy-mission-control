@@ -3,9 +3,10 @@ import AnalyticsPageviews from "@/components/AnalyticsPageviews";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Overpass } from "next/font/google";
 import BackToTop from "@/components/BackToTop";
-import LegalLinks from "@/components/LegalLinks";
 import PromoSplash from "@/components/PromoSplash";
 import SiteNews from "@/components/SiteNews";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
 import ScrollProgress from "@/components/ScrollProgress";
 import "./globals.css";
 
@@ -47,8 +48,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <Suspense><AnalyticsPageviews /></Suspense>
         <ScrollProgress />
+        <SiteHeader />
         {children}
-        <LegalLinks />
+        <SiteFooter />
         <PromoSplash />
         <BackToTop />
         <SiteNews />
