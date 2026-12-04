@@ -9,6 +9,18 @@ const routes = new Set(["/", "/missions/lunar-south-pole", "/missions", "/missio
 let optedOutInMemory: boolean | undefined;
 let visitId: string | undefined;
 
+function randomId() {
+  if (typeof globalThis.crypto?.randomUUID === "function") return globalThis.crypto.randomUUID();
+
+  const bytes = new Uint8Array(16);
+  if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(bytes);
+  else for (let index = 0; index < bytes.length; index++) bytes[index] = Math.floor(Math.random() * 256);
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
 export function optedOut() {
   try {
     return optedOutInMemory ?? (window.localStorage.getItem(preferenceKey) === "1");
@@ -65,7 +77,7 @@ type MissionStage =
 const repeats = new Set<string>(["mission_part_changed", "mission_limit_changed", "mission_launch_blockers_changed"]);
 
 export function missionFunnel(mode: "manual" | "judges") {
-  const builderId = crypto.randomUUID();
+  const builderId = randomId();
   const emitted = new Set<string>();
   return ({ event, ...stage }: MissionStage) => {
     const key = "attempt" in stage ? `${event}:${stage.attempt}:${"scene" in stage ? stage.scene : ""}` : event;
@@ -94,7 +106,7 @@ type ParadeStage =
 
 /** One visit to the parade. A scene counts once per showing, so Back does not inflate it. */
 export function paradeFunnel() {
-  const showId = crypto.randomUUID();
+  const showId = randomId();
   let showing = 1;
   const seen = new Set<string>();
   return ({ event, ...stage }: ParadeStage) => {
@@ -131,7 +143,7 @@ function capture(event: "$pageview" | NewsEvent | MissionStage["event"] | Parade
   if (!token || window.location.hostname !== productionHost || optedOut() ||
       navigator.doNotTrack === "1") return;
 
-  visitId ??= crypto.randomUUID();
+  visitId ??= randomId();
   void fetch(endpoint, {
     method: "POST",
     credentials: "omit",
