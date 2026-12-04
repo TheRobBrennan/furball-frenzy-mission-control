@@ -32,7 +32,7 @@ test("the cover, Missions, and What’s new tabs share one width on home and inn
     await page.goto(path);
     const widths = await Promise.all(
       ["Cover", "Missions", "What's new"].map(async (name) => {
-        const box = await page.getByRole("navigation", { name: "Mission menu" }).getByRole("link", { name }).boundingBox();
+        const box = await page.getByRole("banner").getByRole("navigation").getByRole("link", { name }).boundingBox();
         return box?.width ?? 0;
       }),
     );
