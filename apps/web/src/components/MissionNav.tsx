@@ -342,6 +342,7 @@ export default function MissionNav() {
         </ul>
         <button
           type="button"
+          aria-label="Mission menu"
           aria-expanded={menu}
           aria-controls="mission-menu-sheet"
           onClick={() => setMenu((v) => !v)}
